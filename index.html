@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECH MASTER AI — A/L TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070910;--panel:rgba(18,22,36,.78);--panel2:#11182a;--text:#f4f6ff;--muted:#9ba5bc;--line:rgba(255,255,255,.11);--red:#ff3d65;--blue:#4b8dff;--pink:#e45bff;--green:#43e0a2;--glow:0 0 28px rgba(255,61,101,.18)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#27102a 0,transparent 32%),radial-gradient(ellipse at 90% 15%,#0c2850 0,transparent 32%),radial-gradient(ellipse at 70% 90%,#26102a 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans Sinhala",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent)}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ff9ab0}
+/* Cinematic A/L Tech intro — custom CSS motion, inspired by modern kinetic-type and loader studies. */
+.splash{position:fixed;z-index:99;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#14243a 0%,#09111f 42%,#04070e 100%);transition:opacity .65s,visibility .65s}
+.splash:before{content:"";position:absolute;inset:-15%;opacity:.36;background-image:linear-gradient(115deg,transparent 0 47%,#43e0a222 47.15%,transparent 47.35%),linear-gradient(25deg,transparent 0 58%,#4b8dff22 58.15%,transparent 58.35%),linear-gradient(rgba(117,170,220,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(117,170,220,.075) 1px,transparent 1px);background-size:100% 100%,100% 100%,42px 42px,42px 42px;mask-image:radial-gradient(ellipse,#000 15%,transparent 75%);animation:techDrift 18s linear infinite}
+.splash:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 16% 48%,#00e5ff35,transparent 34%),radial-gradient(ellipse at 84% 42%,#8a2eff38,transparent 35%),radial-gradient(ellipse at 50% 90%,#2979ff25,transparent 38%)}
+.splash.out{opacity:0;visibility:hidden}.splash-inner{position:relative;z-index:2;text-align:center;width:min(94vw,720px);padding:28px 12px}
+.tech-visual{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#8eb9e8}
+.tech-symbol{position:absolute;display:grid;place-items:center;opacity:.18;filter:drop-shadow(0 0 14px currentColor);animation:floatTech 7s ease-in-out infinite}
+.tech-symbol svg{width:clamp(58px,10vw,112px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
+.tech-symbol.atom{left:9%;top:18%;color:#4b8dff}.tech-symbol.gear{right:10%;top:20%;color:#ff6686;animation-delay:-2s}.tech-symbol.circuit{left:14%;bottom:13%;color:#43e0a2;animation-delay:-4s}.tech-symbol.code{right:13%;bottom:15%;font:800 clamp(30px,5vw,58px)/1 monospace;color:#c47cff;letter-spacing:-.12em;animation-delay:-1s}
+.gear-loader{position:relative;width:62px;height:62px;margin:0 auto 17px;display:block;isolation:isolate;filter:drop-shadow(0 0 8px #4b8dff77)}
+.gear-loader svg{position:absolute;display:block;overflow:visible;width:42px;height:42px;fill:url(#gearMetal);transform-origin:50% 50%;animation:gearAssemble .65s cubic-bezier(.2,.8,.2,1) both,gearSpin 3.2s linear infinite}
+.gear-loader .gear-main{width:42px;height:42px;left:10px;top:10px;z-index:1;animation-delay:0s,0s}
+.gear-loader .gear-small{width:25px;height:25px;left:0;top:2px;z-index:2;animation-direction:normal,reverse;animation-duration:.55s,2.1s;animation-delay:.12s,0s}
+.gear-loader .gear-top{width:22px;height:22px;right:0;bottom:1px;z-index:2;animation-direction:normal,normal;animation-duration:.6s,1.8s;animation-delay:.2s,0s}
+.gear-loader svg circle:first-of-type{fill:#091323}.gear-loader svg circle:last-of-type{fill:#b9e7ff}
+.gear-loader:after{content:"";position:absolute;left:10px;right:10px;bottom:-5px;height:5px;border-radius:50%;background:#4b8dff66;filter:blur(7px);animation:gearGlow 1.2s ease-in-out infinite alternate}
+.splash h1{display:flex;justify-content:center;align-items:center;gap:.005em;flex-wrap:nowrap;white-space:nowrap;font-family:"Orbitron", "Rajdhani", sans-serif;font-size:clamp(38px,10vw,82px);line-height:1.3;margin:4px 0 8px;letter-spacing:.055em;font-weight:900;background:linear-gradient(100deg,#00e5ff 0%,#48a4ff 48%,#8a2eff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 7px #00e5ff88) drop-shadow(0 0 19px #2979ff77) drop-shadow(0 0 34px #8a2eff55);animation:neonReveal 1.35s ease-out both}
+.splash h1 .fall-char{display:inline-block;opacity:0;transform:translate3d(0,-120vh,0) rotate(190deg) rotateX(75deg) scale(.72);transform-origin:50% 80%;animation:letterLand .95s cubic-bezier(.16,.82,.22,1) forwards;animation-delay:var(--d);white-space:pre}
+.splash p{letter-spacing:.19em;font-size:clamp(9px,2vw,12px);color:#c4d4e8;animation:rise .8s 3.45s both}.progress{height:3px;width:min(220px,60vw);background:#202c40;margin:25px auto;overflow:hidden;border-radius:9px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--blue),var(--green),var(--pink));animation:load 9.7s linear forwards}
+
+/* SFT + ET + ICT are atmospheric background motion, not separate cards/icons. */
+.splash-showcase{position:fixed;inset:0;width:auto;height:auto;margin:0;display:block;z-index:1;pointer-events:none;overflow:visible}
+.splash-mini{position:absolute;width:190px;height:150px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible;opacity:.24}
+.splash-mini .mini-label{display:none}
+.splash-mini.sft-preview{left:5%;top:18%;transform:rotate(-13deg) scale(1.18)}
+.splash-mini.et-preview{right:5%;top:17%;transform:rotate(9deg) scale(1.25)}
+.splash-mini.ict-preview{left:50%;bottom:5%;transform:translateX(-50%) scale(1.5);opacity:.17}
+.splash-mini .sft-atom,.splash-mini .et-machine,.splash-mini .ict-board{filter:drop-shadow(0 0 12px currentColor)}
+.splash-mini .sft-atom{color:#8deaff}
+.splash-mini .et-machine{transform:translate(-50%,-42%) scale(1.35)}
+.splash-mini .ict-board{inset:18px 0 0}
+.splash-inner{z-index:2}
+@media(max-width:600px){.splash-mini{width:130px;height:112px;opacity:.16}.splash-mini.sft-preview{left:-9%;top:13%;transform:rotate(-13deg) scale(.9)}.splash-mini.et-preview{right:-9%;top:13%;transform:rotate(9deg) scale(.9)}.splash-mini.ict-preview{bottom:2%;transform:translateX(-50%) scale(1.05);opacity:.13}.splash-mini .et-machine{transform:translate(-50%,-42%) scale(1.05)}}
+/* SFT + ET + ICT animated learning previews — splash screen only */
+.splash-showcase{width:min(620px,92vw);margin:17px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:3}
+.splash-mini{height:104px;position:relative;overflow:hidden;border:1px solid rgba(126,190,255,.25);border-radius:15px;background:linear-gradient(135deg,rgba(12,30,52,.82),rgba(13,18,38,.72));box-shadow:inset 0 0 24px rgba(54,146,255,.08),0 8px 24px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+.splash-mini .mini-label{position:absolute;left:12px;top:9px;font-size:9px;letter-spacing:.2em;font-weight:800;color:#d8eaff;text-transform:uppercase}
+.et-machine{position:absolute;width:76px;height:65px;left:50%;top:54%;transform:translate(-50%,-42%)}
+.et-machine .machine-base{position:absolute;left:8px;right:8px;bottom:3px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2877ad,#8be9ff,#2877ad);box-shadow:0 0 12px #39caff77}
+.et-machine .machine-body{position:absolute;left:24px;top:15px;width:31px;height:34px;border:2px solid #8deaff;border-radius:7px 7px 4px 4px;background:linear-gradient(135deg,#1d547c,#142b4b);box-shadow:0 0 14px #28bfff66}
+.et-machine .machine-piston{position:absolute;left:37px;top:2px;width:5px;height:19px;border-radius:4px;background:#d8f7ff;transform-origin:bottom;animation:pistonMove .85s ease-in-out infinite alternate;box-shadow:0 0 8px #62dcff}
+.et-machine .machine-wheel{position:absolute;width:27px;height:27px;border:5px dotted #8cecff;border-radius:50%;top:23px;left:0;animation:machineSpin 2.3s linear infinite;box-shadow:0 0 10px #21baff66}
+.et-machine .machine-wheel.second{left:auto;right:0;width:19px;height:19px;top:28px;border-width:4px;animation-direction:reverse}
+.ict-board{position:absolute;inset:26px 12px 10px;}
+.ict-board svg{width:100%;height:100%;overflow:visible}
+.ict-board path{fill:none;stroke:#55d9ff;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:5 5;animation:circuitFlow 2.1s linear infinite;filter:drop-shadow(0 0 3px #28cfff)}
+.ict-board circle{fill:#b6f5ff;filter:drop-shadow(0 0 5px #38cfff);animation:nodePulse 1.3s ease-in-out infinite alternate}
+.ict-chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-42%);width:29px;height:25px;border:1px solid #a2eaff;border-radius:5px;background:linear-gradient(135deg,#1b6794,#172d58);box-shadow:0 0 13px #23bfff88;display:grid;place-items:center;color:#e8fbff;font:800 8px monospace;letter-spacing:.05em}
+.sft-atom{position:absolute;left:50%;top:57%;width:92px;height:58px;transform:translate(-50%,-50%)}
+.sft-atom .orbit{position:absolute;left:50%;top:50%;width:78px;height:30px;border:1.5px solid #9be7ff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px #49cfff66}
+.sft-atom .orbit.o2{transform:translate(-50%,-50%) rotate(60deg)}.sft-atom .orbit.o3{transform:translate(-50%,-50%) rotate(-60deg)}
+.sft-atom .nucleus{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#fff4b0;transform:translate(-50%,-50%);box-shadow:0 0 12px #ffe27a}
+.sft-atom .electron{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#8ff4ff;box-shadow:0 0 9px #39dfff;animation:electronOrbit 2.4s linear infinite}
+.sft-atom .electron.e2{animation-delay:-.8s}.sft-atom .electron.e3{animation-delay:-1.6s}
+@keyframes electronOrbit{from{transform:rotate(0deg) translateX(39px) rotate(0deg)}to{transform:rotate(360deg) translateX(39px) rotate(-360deg)}}
+@keyframes machineSpin{to{transform:rotate(360deg)}}
+@keyframes pistonMove{from{transform:translateY(0)}to{transform:translateY(8px)}}
+@keyframes circuitFlow{to{stroke-dashoffset:-20}}
+@keyframes nodePulse{from{opacity:.45;r:2}to{opacity:1;r:3.5}}
+@media(max-width:420px){.splash-inner{padding:17px 8px}.splash-showcase{gap:8px;margin-top:12px}.splash-mini{height:88px}.splash-mini .mini-label{font-size:8px;left:9px}.et-machine{transform:translate(-50%,-40%) scale(.84)}.splash p{letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.et-machine .machine-wheel,.et-machine .machine-piston,.ict-board path,.ict-board circle,.sft-atom .electron{animation:none!important}}
+
+@keyframes neonReveal{0%{opacity:0;filter:brightness(.45) drop-shadow(0 0 0 transparent);transform:translateY(9px) scale(.97)}55%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 16px #00e5ffbb) drop-shadow(0 0 30px #2979ff99)}100%{opacity:1;filter:brightness(1) drop-shadow(0 0 7px #00e5ff88) drop-shadow(0 0 19px #2979ff77) drop-shadow(0 0 34px #8a2eff55);transform:none}}
+@keyframes gearAssemble{0%{opacity:0;transform:scale(.35) rotate(-120deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes gearSpin{to{rotate:360deg}}
+@keyframes gearGlow{from{opacity:.35;transform:scaleX(.7)}to{opacity:.9;transform:scaleX(1.15)}}
+@keyframes letterLand{0%{opacity:0;transform:translate3d(0,-120vh,0) rotate(190deg) rotateX(75deg) scale(.72)}62%{opacity:1;transform:translate3d(0,12px,0) rotate(-12deg) rotateX(-8deg) scale(1.08)}78%{transform:translate3d(0,-7px,0) rotate(5deg) rotateX(3deg) scale(.98)}90%{transform:translate3d(0,3px,0) rotate(-2deg) scale(1.01)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) rotateX(0) scale(1)}}
+@keyframes techDrift{to{background-position:100px -80px,-80px 100px,42px 42px,42px 42px}}@keyframes floatTech{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-17px) rotate(8deg)}}
+@keyframes load{to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.splash:before,.tech-symbol,.gear-loader svg,.gear-loader:after,.splash h1 .fall-char,.splash p,.progress i{animation-duration:.01ms!important;animation-delay:0ms!important}}
+.layout{display:flex;min-height:100vh}.sidebar{width:255px;padding:22px 16px;border-right:1px solid var(--line);background:rgba(5,8,17,.72);backdrop-filter:blur(20px);position:fixed;inset:0 auto 0 0;z-index:10;transition:transform .3s}.brand{display:flex;align-items:center;gap:11px;padding:8px 10px 25px}.brand-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--pink),var(--blue));font-weight:900;box-shadow:var(--glow)}.brand b{display:block;letter-spacing:.04em}.brand small{color:var(--muted);font-size:10px;letter-spacing:.15em}.nav-label{padding:13px 11px 7px;font-size:10px;letter-spacing:.17em;color:#75809a}.nav button{width:100%;border:1px solid transparent;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#b9c2d5;margin:2px 0;display:flex;gap:12px;align-items:center;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#ff3d651c,#4b8dff14);border-color:#ff527544;color:white;transform:translateX(3px)}.nav button span:first-child{width:20px;text-align:center}.sidebar-foot{position:absolute;bottom:18px;left:18px;right:18px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#111522}.main{margin-left:255px;width:calc(100% - 255px);padding:22px clamp(16px,3vw,42px) 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.page-gears{display:none;align-items:center;gap:3px;margin-left:9px;color:#00e5ff;filter:drop-shadow(0 0 7px #00e5ff66)}.page-gears.active{display:inline-flex}.page-gears i{font-style:normal;display:inline-block;font-size:14px;line-height:1;animation:pageGearSpin 1.1s linear infinite}.page-gears i:nth-child(2){font-size:10px;animation-direction:reverse;animation-duration:.8s}.page-gears i:nth-child(3){font-size:12px;animation-duration:1.4s}@keyframes pageGearSpin{to{transform:rotate(360deg)}}.top-actions{display:flex;gap:9px;align-items:center}.iconbtn,.profile{border:1px solid var(--line);background:#141a2a;border-radius:12px;padding:10px 12px}.profile{display:flex;align-items:center;gap:9px}.avatar{width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;font-weight:800}.hero{border:1px solid #ff52753b;border-radius:24px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#281322dd,#10182add 55%,#10213bdd);box-shadow:var(--glow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-75px;top:-100px;background:radial-gradient(circle,#4b8dff44,transparent 68%);filter:blur(8px)}.hero h1{font-size:clamp(28px,4vw,43px);margin:8px 0}.hero p{max-width:680px;color:#c1c9d9;line-height:1.7}.eyebrow{color:#ff91a9;font-size:11px;letter-spacing:.2em;font-weight:700}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:700;background:linear-gradient(110deg,var(--red),#c63d9e);box-shadow:0 8px 22px #ff3d6528;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}.btn.secondary{background:#1a2235;border:1px solid var(--line);box-shadow:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px;backdrop-filter:blur(16px);transition:.25s;box-shadow:0 10px 30px #0002}.card:hover{transform:translateY(-4px);border-color:#ff65825c;box-shadow:var(--glow)}.subject{min-height:175px;position:relative;overflow:hidden}.subject:after{content:"";position:absolute;width:130px;height:130px;right:-45px;bottom:-60px;border-radius:50%;background:var(--accent);filter:blur(38px);opacity:.38}.subject-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 20%,transparent);font-size:23px}.subject h3{margin:15px 0 5px}.subject p{color:var(--muted);font-size:13px}.subject .go{position:absolute;right:18px;top:18px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat strong{font-size:25px;display:block;margin-top:8px}.stat label{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.listrow{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.listrow:last-child{border:0}.pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:#c5cee0}.page{animation:rise .3s both}.page h1{font-size:30px;margin:5px 0 8px}.page-intro{color:var(--muted);margin:0 0 22px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{display:flex;gap:14px;align-items:flex-start}.tile .subject-icon{flex-shrink:0}.tile h3{margin:2px 0 7px}.tile p{color:var(--muted);font-size:13px;line-height:1.6}.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#090e1a;color:white;outline:none;margin:6px 0 12px}.field:focus{border-color:#e45bff88;box-shadow:0 0 0 3px #e45bff18}.chatbox{height:300px;overflow:auto;border:1px solid var(--line);background:#080d18;border-radius:15px;padding:15px;margin:14px 0}.bubble{max-width:85%;padding:11px 14px;border-radius:14px;margin:9px 0;line-height:1.6;font-size:13px}.bot{background:#172137;border:1px solid #4b8dff33}.user{background:#4a1830;margin-left:auto;border:1px solid #ff3d6544}.chatinput{display:flex;gap:8px}.chatinput input{flex:1}.notice{border:1px solid #e7b74b44;background:#e7b74b0d;color:#e8d7aa;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:15px}.overlay{position:fixed;inset:0;background:#0009;z-index:30;display:grid;place-items:center;padding:18px}.modal{width:min(470px,100%);background:#101626;border:1px solid #ff527566;border-radius:22px;padding:25px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.year{padding:18px 8px;border:1px solid var(--line);background:#161e30;border-radius:13px}.year:hover{border-color:var(--red);background:#ff3d6518}.hamb{display:none}.light{--bg:#edf1fa;--panel:rgba(255,255,255,.82);--panel2:#fff;--text:#182033;--muted:#657089;--line:rgba(30,40,65,.15);background:radial-gradient(ellipse at 15% 10%,#ffd9e3,transparent 32%),radial-gradient(ellipse at 90% 15%,#d8e7ff,transparent 32%),#edf1fa}.light .sidebar{background:#f6f8ffed}.light .nav button{color:#46516b}.light .iconbtn,.light .profile,.light .sidebar-foot{background:#fff}.light .field,.light .chatbox{background:#f7f9ff;color:#182033}.light .hero{color:white}.light .bot{color:white}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);box-shadow:20px 0 60px #0008}.sidebar.open{transform:none}.main{margin-left:0;width:100%;padding:16px}.hamb{display:block}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid,.two,.tiles{grid-template-columns:1fr}.topbar{margin-bottom:18px}.hero{border-radius:18px}.stats{gap:8px}.stat{padding:14px}.year-grid{grid-template-columns:1fr}.profile .who{display:none}}
+
+#libraryBody ul{padding-left:22px;color:#d5dced}#libraryBody li{margin:5px 0}
+#libraryBody article h3{margin:8px 0}#libraryBody article p{color:#d1d8e8}
+.light #libraryBody article p,.light #libraryBody ul{color:#34405a}
+
+/* A/L TECH sponsor notice — isolated addition; existing site styles remain intact. */
+.notice-screen{position:fixed;inset:0;z-index:98;display:none;place-items:center;overflow:auto;padding:22px;background:radial-gradient(ellipse at 15% 18%,#00e5ff20,transparent 35%),radial-gradient(ellipse at 85% 78%,#8a2eff24,transparent 38%),linear-gradient(135deg,#030711,#081326 52%,#070916);color:#eef7ff}
+.notice-screen.active{display:grid}
+.notice-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(#53baff22 1px,transparent 1px),linear-gradient(90deg,#53baff22 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 82%);animation:noticeGrid 24s linear infinite}
+.notice-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 35%,#0008 100%)}
+@keyframes noticeGrid{to{background-position:72px 72px}}
+.notice-hud{position:absolute;inset:18px;pointer-events:none;border:1px solid #42dfff30;border-radius:18px;z-index:1}
+.notice-hud:before,.notice-hud:after{content:"";position:absolute;width:90px;height:90px;border-color:#00e5ff99;border-style:solid;filter:drop-shadow(0 0 8px #00e5ff88)}
+.notice-hud:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:16px 0 0}
+.notice-hud:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0;border-radius:0 0 16px}
+.notice-circuit{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.45}
+.notice-circuit svg{position:absolute;width:min(44vw,420px);height:auto;stroke:#28cfff;stroke-width:1;fill:none;filter:drop-shadow(0 0 7px #00bfff66)}
+.notice-circuit .left{left:-65px;top:8%}.notice-circuit .right{right:-65px;bottom:4%;transform:rotate(180deg);stroke:#a36aff}
+.notice-panel{position:relative;z-index:2;width:min(850px,100%);max-height:calc(100vh - 70px);overflow:auto;padding:clamp(22px,4vw,42px);border:1px solid #55dfff66;border-radius:22px;background:linear-gradient(145deg,#0b1b30ed,#0a1022f2 65%,#17102bef);box-shadow:0 0 0 1px #8a2eff20,0 0 35px #00cfff22,0 25px 90px #000b;backdrop-filter:blur(18px)}
+.notice-kicker{font:700 10px/1.5 Orbitron,monospace;letter-spacing:.22em;color:#65eaff;text-align:center;margin-bottom:9px}
+.notice-heading{font:800 clamp(21px,4vw,32px)/1.3 Orbitron,"Noto Sans Sinhala",sans-serif;text-align:center;margin:0 0 20px;background:linear-gradient(90deg,#00e5ff,#a8c8ff,#b47bff);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 22px #00cfff22}
+.notice-copy{font-family:"Noto Sans Sinhala",system-ui,sans-serif;font-size:clamp(13px,2vw,15px);line-height:1.95;color:#d8e7f8;white-space:pre-wrap;min-height:170px}
+.notice-copy .typed-line{display:block;margin:0 0 10px;min-height:1.7em}
+.notice-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.notice-name{border:1px solid #47cfff55;background:linear-gradient(145deg,#0c2a40aa,#25123aaa);border-radius:13px;padding:13px 12px;text-align:center;box-shadow:inset 0 0 20px #00bfff0c}
+.notice-name b{display:block;font:800 12px Orbitron,sans-serif;color:#5ceaff;margin-bottom:7px;letter-spacing:.08em}
+.notice-name span{font-family:"Noto Sans Sinhala",system-ui,sans-serif;font-size:13px;color:#f1eaff}
+.notice-foot{font:700 10px Orbitron,monospace;letter-spacing:.12em;text-align:center;color:#8ca8c9;margin:18px 0 14px}
+.notice-continue{display:block;margin:0 auto;border:1px solid #6cecff;background:linear-gradient(100deg,#007eaa,#315bcb 55%,#7138b5);color:white;border-radius:12px;padding:12px 24px;font:700 11px Orbitron,sans-serif;letter-spacing:.1em;box-shadow:0 0 22px #00cfff33;opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s}
+.notice-continue.ready{opacity:1;transform:none;pointer-events:auto}.notice-cursor:after{content:"▍";color:#5ceaff;animation:cursorBlink .8s steps(2,end) infinite}@keyframes cursorBlink{50%{opacity:0}}
+@media(max-width:620px){.notice-screen{padding:12px}.notice-hud{inset:8px}.notice-panel{max-height:calc(100vh - 38px);padding:20px 16px;border-radius:17px}.notice-names{grid-template-columns:1fr}.notice-copy{font-size:13px}.notice-circuit svg{width:65vw;opacity:.65}}
+@media(prefers-reduced-motion:reduce){.notice-screen:before,.notice-cursor:after{animation:none!important}}
+
+
+/* A/L TECH isolated sign-in environment: fully replaces the dashboard visually. */
+#auth{
+  z-index:120;
+  padding:clamp(16px,4vw,42px);
+  overflow:auto;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(0,229,255,.20),transparent 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(138,46,255,.22),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(41,121,255,.16),transparent 42%),
+    #040814;
+  isolation:isolate;
+}
+#auth:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(0,229,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 82%)}
+#auth:after{content:"";position:fixed;inset:8% 5%;z-index:-1;pointer-events:none;border:1px solid rgba(0,229,255,.12);border-radius:28px;box-shadow:inset 0 0 80px rgba(0,229,255,.035),0 0 70px rgba(41,121,255,.08)}
+#auth .modal{width:min(470px,100%);position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(9,19,38,.98),rgba(10,12,30,.98));border:1px solid rgba(0,229,255,.42);border-radius:24px;box-shadow:0 0 0 1px rgba(138,46,255,.12),0 24px 100px rgba(0,0,0,.72),0 0 42px rgba(0,229,255,.13);animation:authEnter .55s cubic-bezier(.2,.8,.2,1) both}
+#auth .modal:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#00e5ff,#2979ff,#8a2eff)}
+#auth .tag{color:#00e5ff;letter-spacing:.18em}
+#auth h2{font-family:Orbitron,system-ui,sans-serif;font-size:clamp(21px,5vw,28px);background:linear-gradient(90deg,#e9fdff,#00e5ff,#9b7bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:10px}
+#auth .field{background:rgba(3,9,22,.95);border-color:rgba(0,229,255,.22)}
+#auth .field:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+#auth .btn{background:linear-gradient(105deg,#00aeca,#286cff,#7540d8);box-shadow:0 8px 25px rgba(0,174,202,.2)}
+#auth .btn.secondary{background:rgba(18,31,55,.95);border:1px solid rgba(0,229,255,.24);box-shadow:none}
+#auth a{color:#00e5ff!important}
+#auth .small{color:#9eacc8}
+#auth .forgot-row{display:flex;justify-content:flex-end;margin:-5px 0 14px;font-size:12px}
+#auth .recovery-step{animation:authEnter .3s ease both}
+#auth .phone-row{display:flex;gap:8px;align-items:center}
+#auth .phone-row .field{flex:1;min-width:0}
+#auth .send-otp{width:52px;height:48px;flex:0 0 52px;border:0;border-radius:12px;color:#04101c;background:linear-gradient(135deg,#00e5ff,#2979ff);font-size:21px;cursor:pointer;box-shadow:0 0 18px rgba(0,229,255,.2)}
+#auth .otp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+#auth .otp-digit{width:100%;min-width:0;height:52px;text-align:center;font-size:22px;font-weight:800;color:#e9fdff;background:rgba(3,9,22,.95);border:1px solid rgba(0,229,255,.3);border-radius:11px;outline:none}
+#auth .otp-digit:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+#auth .recovery-actions{display:flex;gap:10px;margin-top:18px}
+#auth .recovery-actions .btn{flex:1}
+#auth .recovery-hint{font-size:12px;line-height:1.6;color:#9eacc8;margin:8px 0 14px}
+#auth .create-option{display:block;width:100%;margin:12px 0 0;padding:12px 16px;text-align:center;border:1px solid rgba(0,229,255,.35);border-radius:12px;background:linear-gradient(110deg,rgba(0,229,255,.08),rgba(138,46,255,.10));font-weight:700;letter-spacing:.04em;text-decoration:none}
+#auth .create-option:hover{background:linear-gradient(110deg,rgba(0,229,255,.16),rgba(138,46,255,.18));box-shadow:0 0 20px rgba(0,229,255,.10)}
+.temporary-skip{position:absolute;top:15px;right:15px;display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid rgba(0,229,255,.32);border-radius:9px;background:rgba(0,229,255,.07);color:#8fefff;font:700 9px Orbitron,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}.temporary-skip:hover{background:rgba(0,229,255,.16);box-shadow:0 0 15px rgba(0,229,255,.16)}.temporary-skip span{font-size:8px}@media(max-width:420px){.temporary-skip{top:11px;right:11px;padding:6px 7px}}
+@keyframes authEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#auth .modal{animation:none}}
+
+/* A/L 2027 animated exam countdown — additive dashboard section only */
+.exam-command{position:relative;isolation:isolate;overflow:hidden;margin:0 0 22px;padding:clamp(19px,3vw,30px);border:1px solid transparent;border-radius:23px;background:linear-gradient(125deg,rgba(7,20,42,.97),rgba(13,18,48,.96) 52%,rgba(31,13,57,.96)) padding-box,linear-gradient(110deg,#00e5ff,#2979ff,#8a2eff,#00e5ff) border-box;box-shadow:0 14px 48px #00132688,0 0 28px #00d9ff16;}
+.exam-command:before{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-110px;top:-190px;border-radius:50%;background:conic-gradient(from 0deg,#00e5ff55,#2979ff22,#8a2eff55,#00e5ff55);filter:blur(28px);animation:examGlow 12s linear infinite}
+.exam-command:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.12;background-image:linear-gradient(#65dfff18 1px,transparent 1px),linear-gradient(90deg,#65dfff18 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,black,transparent)}
+.exam-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.exam-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:#7deaff}.exam-head h2{font:800 clamp(17px,2.3vw,23px) Orbitron,system-ui,sans-serif;letter-spacing:.045em;margin:8px 0;background:linear-gradient(90deg,#e9ffff,#62eaff,#a98aff);-webkit-background-clip:text;background-clip:text;color:transparent}.exam-head p{font-size:12px;color:#aabbd5;margin:0}.exam-orbit{width:72px;height:72px;flex:0 0 72px;border:1px solid #00e5ff66;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 22px #00e5ff22,inset 0 0 20px #2979ff20}.exam-orbit:before,.exam-orbit:after{content:"";position:absolute;inset:7px;border:1px dashed #8a2eff99;border-radius:50%;animation:examSpin 12s linear infinite}.exam-orbit:after{inset:-5px;border-color:#00e5ff55;animation-direction:reverse;animation-duration:18s}.exam-orbit span{font:800 15px Orbitron,system-ui,sans-serif;color:#e7fbff;text-shadow:0 0 12px #00e5ff}.exam-orbit i,.exam-orbit b{position:absolute;width:6px;height:6px;border-radius:50%;background:#00e5ff;box-shadow:0 0 12px #00e5ff;top:5px;right:15px}.exam-orbit b{background:#a56bff;box-shadow:0 0 12px #a56bff;top:auto;right:auto;bottom:3px;left:18px}.exam-metrics{display:grid;grid-template-columns:1.45fr repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.exam-metric{min-width:0;padding:14px;border:1px solid #83cfff26;border-radius:15px;background:linear-gradient(145deg,#14243a9c,#11152a9c);box-shadow:inset 0 1px #ffffff08}.exam-metric small{display:block;color:#a9bdd6;font-size:11px}.time-values{display:flex;align-items:baseline;gap:7px;margin:8px 0 5px}.time-values strong,.metric-number{font:800 clamp(25px,3.5vw,35px) Orbitron,system-ui,sans-serif;background:linear-gradient(100deg,#00e5ff,#5b8cff,#b17aff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px #00bfff20}.time-values em{font-size:11px;color:#b9c9e0;font-style:normal;margin-right:5px}.metric-number{display:block;margin:10px 0 4px}.exam-metric>span{font-size:10px;color:#8397b5}.exam-footnote{font-size:9px!important;line-height:1.5}.exam-progress{margin-top:16px}.exam-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;color:#b9d6ed;font:700 10px Orbitron,system-ui,sans-serif;letter-spacing:.08em}.exam-progress>div:first-child span{color:#73eaff}.exam-track{height:7px;margin:9px 0 7px;border-radius:20px;background:#202c47;overflow:hidden}.exam-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#00e5ff,#2979ff,#a855f7);box-shadow:0 0 14px #00e5ff;transition:width .7s ease}.exam-progress>small{font-size:9px;color:#8294b1}@keyframes examSpin{to{transform:rotate(360deg)}}@keyframes examGlow{to{transform:rotate(360deg)}}
+@media(max-width:760px){.exam-metrics{grid-template-columns:1fr 1fr}.exam-time{grid-column:1/-1}.exam-head p{max-width:245px}.exam-orbit{width:58px;height:58px;flex-basis:58px}.exam-metric{padding:12px}}
+@media(prefers-reduced-motion:reduce){.exam-command:before,.exam-orbit:before,.exam-orbit:after{animation:none}}
+
+
+/* Dashboard welcome + subject showcase refresh: additive visual treatment only. */
+.welcome-hero{margin:24px 0 25px;min-height:220px;display:flex;align-items:center;position:relative;isolation:isolate;border-color:transparent;background:linear-gradient(115deg,#09172b 0%,#101b38 52%,#25113d 100%) padding-box,linear-gradient(110deg,#00e5ff,#2979ff,#a855f7,#00e5ff) border-box;box-shadow:0 18px 55px #00172b77,0 0 28px #00e5ff16;animation:welcomeReveal .75s cubic-bezier(.2,.75,.2,1) both}
+.welcome-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 48%,#8a2eff35,transparent 36%),radial-gradient(ellipse at 10% 90%,#00e5ff1e,transparent 42%);pointer-events:none}
+.welcome-hero:after{content:"";position:absolute;z-index:-1;right:-95px;top:-145px;width:330px;height:330px;border:1px solid #70dcff22;border-radius:50%;box-shadow:0 0 0 24px #70dcff08,0 0 0 50px #a855f708;animation:welcomeOrbit 24s linear infinite}
+.welcome-copy{position:relative;z-index:2;max-width:760px}.welcome-hero .eyebrow{color:#7deaff;letter-spacing:.16em}.welcome-hero h1{font-size:clamp(27px,4vw,43px);line-height:1.25;margin:13px 0 9px;color:#f4fbff;text-shadow:0 0 22px #00cfff25}.welcome-greet{background:linear-gradient(95deg,#fff,#70edff 38%,#a98aff 75%,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:greetGradient 5s ease-in-out infinite}.welcome-wave{display:inline-block;transform-origin:70% 75%;animation:welcomeWave 2.8s ease-in-out infinite}.welcome-hero p{max-width:630px;color:#c4d3e8;font-size:13px;line-height:1.85}.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.welcome-actions .btn{background:linear-gradient(110deg,#00bfe8,#376dff,#8745d8);background-size:180% 100%;box-shadow:0 8px 25px #168cff35;transition:transform .25s,filter .25s,box-shadow .25s}.welcome-actions .btn:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.15);box-shadow:0 12px 30px #168cff55}.welcome-actions .btn.secondary{background:#111d34;border:1px solid #70cfff55;box-shadow:none}.welcome-orbit{position:absolute;right:8%;top:50%;width:104px;height:104px;transform:translateY(-50%);border:1px solid #61eaff55;border-radius:50%;display:grid;place-items:center;color:#8cf4ff;font-size:32px;text-shadow:0 0 18px #00e5ff;box-shadow:0 0 30px #00d9ff22,inset 0 0 25px #2979ff18;animation:welcomeFloat 4s ease-in-out infinite}.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;inset:-12px;border:1px dashed #8a2eff80;border-radius:50%;animation:welcomeOrbit 12s linear infinite}.welcome-orbit:after{inset:10px;border-color:#00e5ff55;animation-direction:reverse;animation-duration:8s}.welcome-orbit i,.welcome-orbit b{position:absolute;width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 14px #00e5ff;top:3px;left:50%}.welcome-orbit b{background:#a855f7;box-shadow:0 0 14px #a855f7;top:auto;left:auto;right:1px;bottom:28px}.welcome-side-label{position:absolute;right:20px;bottom:15px;color:#7d91b4;font:700 8px Orbitron,system-ui,sans-serif;letter-spacing:.2em;writing-mode:vertical-rl;opacity:.8}
+.subject-section-head{margin-top:25px}.subject-showcase{margin-top:12px}.subject-showcase .subject{min-height:190px;cursor:pointer;isolation:isolate;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s;background:linear-gradient(145deg,#101a2d,#11162a 65%,#17142e);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}.subject-showcase .subject:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 55%,#8a2eff12);opacity:.8;transition:opacity .3s}.subject-showcase .subject:after{width:160px;height:160px;right:-48px;bottom:-80px;background:var(--accent);filter:blur(48px);opacity:.28;transition:opacity .3s,transform .3s}.subject-showcase .subject:hover{transform:translateY(-7px) scale(1.018);border-color:var(--accent);box-shadow:0 15px 38px color-mix(in srgb,var(--accent) 18%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}.subject-showcase .subject:hover:after{opacity:.5;transform:scale(1.2)}.subject-showcase .subject:active{transform:scale(.975)}.subject-showcase .subject-icon{border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .3s}.subject-showcase .subject:hover .subject-icon{transform:rotate(-8deg) scale(1.1)}.subject-showcase .subject h3{font:800 23px Orbitron,system-ui,sans-serif;letter-spacing:.05em;background:linear-gradient(100deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}.subject-showcase .subject p{max-width:270px;line-height:1.6}
+@keyframes welcomeReveal{from{opacity:0;transform:translateX(26px) translateY(8px)}to{opacity:1;transform:translateX(0) translateY(0)}}@keyframes welcomeOrbit{to{rotate:360deg}}@keyframes greetGradient{0%,100%{background-position:0% center}50%{background-position:100% center}}@keyframes welcomeWave{0%,65%,100%{rotate:0deg}72%{rotate:18deg}79%{rotate:-10deg}86%{rotate:16deg}93%{rotate:0deg}}@keyframes welcomeFloat{0%,100%{translate:0 -50%}50%{translate:0 calc(-50% - 8px)}}
+@media(max-width:760px){.welcome-hero{min-height:245px;padding:22px}.welcome-orbit{right:19px;top:28px;width:62px;height:62px;transform:none;font-size:20px;opacity:.8}.welcome-hero h1{max-width:calc(100% - 48px);font-size:clamp(24px,7vw,34px)}.welcome-hero p{max-width:100%;padding-right:5px}.welcome-side-label{display:none}.welcome-actions{gap:8px}.welcome-actions .btn{padding:10px 12px;font-size:12px}.subject-showcase{grid-template-columns:1fr;gap:12px}.subject-showcase .subject{min-height:155px}}
+@media(prefers-reduced-motion:reduce){.welcome-hero,.welcome-hero:after,.welcome-orbit,.welcome-orbit:before,.welcome-orbit:after,.welcome-wave,.welcome-greet,.subject-showcase .subject{animation:none;transition:none}}
+
+/* Returning-session micro loader: keeps the current app view in place. */
+#returnLoader{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(3,8,20,.24);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s ease;pointer-events:none}
+#returnLoader.active{opacity:1;visibility:visible}
+#returnLoader .cricket-ball{position:relative;width:34px;height:34px;border-radius:50%;display:block;background:radial-gradient(circle at 30% 25%,#ff7777 0,#dc252e 35%,#8f101b 78%,#510912 100%);border:1px solid #ff9a9a;box-shadow:0 0 10px #ff304b99,0 0 24px #ff304b55,inset -4px -5px 8px #3c0710;animation:cricketDrop .82s ease-in-out infinite}
+#returnLoader .cricket-ball:before{content:"";position:absolute;left:13px;top:-2px;width:7px;height:36px;border-left:2px dashed #fff0e8;border-right:2px dashed #fff0e8;border-radius:50%;transform:rotate(34deg);filter:drop-shadow(0 0 2px #fff)}
+#returnLoader .restore-label{position:absolute;top:calc(50% + 38px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#b9dfff;font:700 9px Orbitron,system-ui,sans-serif;letter-spacing:.18em;text-shadow:0 0 9px #00e5ff88}
+@keyframes cricketDrop{0%{transform:translateY(-23px) rotate(0) scale(.92);opacity:.25}45%{transform:translateY(0) rotate(180deg) scale(1);opacity:1}62%{transform:translateY(-7px) rotate(245deg) scale(.98)}100%{transform:translateY(-23px) rotate(360deg) scale(.92);opacity:.25}}
+@media(prefers-reduced-motion:reduce){#returnLoader .cricket-ball{animation:none}}
+/* Premium gold subject selection cards — three distinct animated identities */
+.subject-showcase .subject,.page .grid .subject{--gold:#f6d889;position:relative;isolation:isolate;min-height:205px;padding:23px 22px 20px;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#101827,#171a2b 52%,#211b2b);border:1px solid #f6d88966;box-shadow:inset 0 1px 0 #fff4cd22,0 12px 34px #0005,0 0 22px #f6d88914;animation:subjectCardReveal .8s cubic-bezier(.18,.78,.22,1) both;animation-delay:calc(var(--card-index,0)*.14s);transition:transform .35s,border-color .35s,box-shadow .35s}
+.subject-showcase .subject:nth-child(1),.page .grid .subject:nth-child(1){--card-index:0;--subject-tone:#65e6ff;--accent:#65e6ff;background:linear-gradient(145deg,#101c2b,#142535 55%,#242333)}
+.subject-showcase .subject:nth-child(2),.page .grid .subject:nth-child(2){--card-index:1;--subject-tone:#ffad65;--accent:#ffad65;background:linear-gradient(145deg,#211a1a,#28202a 55%,#30251e)}
+.subject-showcase .subject:nth-child(3),.page .grid .subject:nth-child(3){--card-index:2;--subject-tone:#b58aff;--accent:#b58aff;background:linear-gradient(145deg,#17172b,#211d35 55%,#29213a)}
+.subject-showcase .subject:before,.page .grid .subject:before{content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(125deg,#fff0bd,#a97935 22%,var(--subject-tone) 52%,#fff0bd 76%,#8d642c);background-size:240% 240%;animation:goldBorderFlow 6s ease-in-out infinite;opacity:.85;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.subject-showcase .subject:after,.page .grid .subject:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-72px;bottom:-100px;border-radius:50%;background:radial-gradient(circle,var(--subject-tone) 0%,transparent 68%);filter:blur(22px);opacity:.27;transition:transform .45s,opacity .45s}
+.subject-showcase .subject:hover,.page .grid .subject:hover{transform:translateY(-9px) scale(1.018);border-color:#ffe8a5;box-shadow:inset 0 1px 0 #fff5d855,0 20px 45px #0007,0 0 28px #e9bd6840}
+.subject-showcase .subject:hover:after,.page .grid .subject:hover:after{opacity:.55;transform:scale(1.35)}
+.subject-showcase .subject-icon,.page .grid .subject-icon{width:58px;height:58px;border-radius:18px;font-size:29px;color:#fff1c3;background:linear-gradient(145deg,#fff1c533,#b9873b22);border:1px solid #f5d88b99;box-shadow:inset 0 0 16px #ffe7a522,0 0 20px #e7bd6530;position:relative}
+.subject-showcase .subject h3,.page .grid .subject h3{font:900 25px Orbitron,system-ui,sans-serif;letter-spacing:.09em;margin:17px 0 5px;background:linear-gradient(100deg,#fff8dd,#f6d889 45%,#fff0b7 72%,#c28b43);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:goldTextShimmer 5s linear infinite}
+.subject-showcase .subject .small,.page .grid .subject .small{color:#e8d9b8;font-size:11px;letter-spacing:.04em}.subject-showcase .subject p,.page .grid .subject p{color:#c4c8d4;line-height:1.65;max-width:290px;font-size:13px}
+.subject-showcase .subject .go,.page .grid .subject .go{color:#ffe7a6;font-size:18px;text-shadow:0 0 12px #f6d88999;transition:transform .3s}.subject-showcase .subject:hover .go,.page .grid .subject:hover .go{transform:translate(4px,-4px)}
+.subject-card-opening{animation:subjectCardOpen .42s cubic-bezier(.2,.8,.2,1) both!important;pointer-events:none}
+@keyframes subjectCardReveal{0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(5px)}65%{opacity:1;transform:translateY(-3px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes goldBorderFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes goldTextShimmer{0%{background-position:0% center}100%{background-position:220% center}}
+@keyframes subjectCardOpen{0%{transform:scale(1);filter:brightness(1)}55%{transform:scale(1.055);filter:brightness(1.55);box-shadow:0 0 0 2px #ffe7a6,0 0 55px #f6d88988}100%{transform:scale(.94);opacity:.25;filter:blur(2px)}}
+@media(max-width:760px){.subject-showcase .subject,.page .grid .subject{min-height:165px;padding:19px}.subject-showcase .subject-icon,.page .grid .subject-icon{width:51px;height:51px}.subject-showcase .subject h3,.page .grid .subject h3{font-size:22px}.subject-showcase .subject p,.page .grid .subject p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.subject-showcase .subject,.page .grid .subject,.subject-showcase .subject:before,.page .grid .subject:before,.subject-showcase .subject h3,.page .grid .subject h3{animation:none!important;transition:none!important}}
+
+
+/* SUBJECT SELECTION — distinct cinematic entrances and rich gold finish */
+.subject-showcase .subject,.page .grid .subject{--gold-hi:#fff3c4;--gold-mid:#e8bd69;--gold-deep:#94662d;min-height:218px;padding:25px 23px 22px;border-radius:24px;border:1px solid rgba(246,216,137,.62);background-color:#111522;box-shadow:inset 0 1px 0 #fff7d633,0 16px 38px #0007,0 0 25px #e9bd6820;overflow:hidden;transform-style:preserve-3d;will-change:transform,opacity;}
+.subject-showcase .subject.subject-sft,.page .grid .subject.subject-sft{--subject-tone:#62eaff;--accent:#62eaff;background-image:radial-gradient(ellipse at 85% 15%,#62eaff2c,transparent 45%),linear-gradient(140deg,#111b2b,#17283a 58%,#252536)}
+.subject-showcase .subject.subject-et,.page .grid .subject.subject-et{--subject-tone:#ffbd78;--accent:#ffbd78;background-image:radial-gradient(ellipse at 85% 15%,#ffbd7830,transparent 45%),linear-gradient(140deg,#21191a,#302326 58%,#30271f)}
+.subject-showcase .subject.subject-ict,.page .grid .subject.subject-ict{--subject-tone:#c09aff;--accent:#c09aff;background-image:radial-gradient(ellipse at 85% 15%,#b78cff30,transparent 45%),linear-gradient(140deg,#19172b,#24203b 58%,#30213d)}
+.subject-showcase .subject-entrance-sft,.page .grid .subject-entrance-sft{animation:sftCardArrival .95s cubic-bezier(.16,.9,.24,1) both;animation-delay:.08s}
+.subject-showcase .subject-entrance-et,.page .grid .subject-entrance-et{animation:etCardArrival 1s cubic-bezier(.16,.9,.24,1) both;animation-delay:.25s}
+.subject-showcase .subject-entrance-ict,.page .grid .subject-entrance-ict{animation:ictCardArrival 1.05s cubic-bezier(.16,.9,.24,1) both;animation-delay:.42s}
+.subject-showcase .subject:before,.page .grid .subject:before{background:linear-gradient(115deg,#fff8d9 0%,#b27c36 17%,var(--subject-tone) 39%,#fff0b5 57%,#a87935 76%,#fff4c8 100%);background-size:300% 300%;animation:subjectGoldCircuit 5.5s ease-in-out infinite;opacity:.95}
+.subject-showcase .subject:after,.page .grid .subject:after{width:210px;height:210px;right:-72px;bottom:-120px;background:radial-gradient(circle,var(--subject-tone) 0%,#f4d58b45 28%,transparent 70%);filter:blur(24px);opacity:.35}
+.subject-card-sheen{position:absolute;z-index:0;inset:-60% auto -60% -45%;width:34%;pointer-events:none;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff4cf18,#fff8df65,#fff4cf18,transparent);filter:blur(2px);animation:subjectSheen 5.8s ease-in-out infinite;animation-delay:1s}
+.subject-showcase .subject-icon,.page .grid .subject-icon{position:relative;z-index:1;width:62px;height:62px;border-radius:19px;color:#fff4d0;background:linear-gradient(145deg,#fff4ce35,#d3a24a24);border:1px solid #f7dc9ca8;box-shadow:inset 0 0 18px #ffe8ad30,0 0 24px #e9bd6840,0 0 0 5px #f6d8890a}
+.subject-showcase .subject h3,.page .grid .subject h3{position:relative;z-index:1;font-size:27px;letter-spacing:.13em;background:linear-gradient(100deg,#fff9df,#f6d889 38%,#fff4c8 62%,#c28b43 84%,#fff4c8);background-size:260% auto;animation:subjectTitleGold 4.2s linear infinite;text-shadow:0 0 22px #f6d88925}
+.subject-showcase .subject .small,.page .grid .subject .small,.subject-showcase .subject p,.page .grid .subject p,.subject-showcase .subject .go,.page .grid .subject .go{position:relative;z-index:1}
+.subject-showcase .subject .go,.page .grid .subject .go{width:31px;height:31px;display:grid;place-items:center;border:1px solid #f6d88988;border-radius:50%;background:#f6d88912;color:#fff0b7;box-shadow:0 0 18px #f6d88935}
+.subject-showcase .subject:hover,.page .grid .subject:hover{transform:translateY(-10px) scale(1.025);border-color:#fff0b7;box-shadow:inset 0 1px 0 #fff8dd66,0 22px 48px #0008,0 0 34px #f6d88955}
+@keyframes sftCardArrival{0%{opacity:0;transform:translateX(-70px) rotateY(-22deg) scale(.88);filter:blur(9px)}65%{opacity:1;transform:translateX(7px) rotateY(4deg) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1)}}
+@keyframes etCardArrival{0%{opacity:0;transform:translateY(65px) rotateX(24deg) scale(.86);filter:blur(10px)}68%{opacity:1;transform:translateY(-7px) rotateX(-3deg) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes ictCardArrival{0%{opacity:0;transform:translateX(70px) rotateY(22deg) scale(.88);filter:blur(9px)}65%{opacity:1;transform:translateX(-7px) rotateY(-4deg) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1)}}
+@keyframes subjectGoldCircuit{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes subjectTitleGold{to{background-position:260% center}}
+@keyframes subjectSheen{0%,18%{left:-48%;opacity:0}30%{opacity:.8}58%{left:125%;opacity:0}100%{left:125%;opacity:0}}
+@media(max-width:760px){.subject-showcase .subject,.page .grid .subject{min-height:174px;padding:20px;border-radius:20px}.subject-showcase .subject h3,.page .grid .subject h3{font-size:24px}.subject-showcase .subject-icon,.page .grid .subject-icon{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.subject-showcase .subject,.page .grid .subject,.subject-showcase .subject:before,.page .grid .subject:before,.subject-showcase .subject h3,.page .grid .subject h3,.subject-card-sheen{animation:none!important;transition:none!important}}
+
+
+/* Subject cards: remove the gold overlay and restore clear subject names while retaining their distinct entrance animations. */
+.subject-showcase .subject,.page .grid .subject{
+  border:1px solid color-mix(in srgb,var(--subject-tone,var(--accent)) 48%,transparent)!important;
+  box-shadow:0 12px 32px #0005,0 0 18px color-mix(in srgb,var(--subject-tone,var(--accent)) 12%,transparent)!important;
+}
+.subject-showcase .subject:before,.page .grid .subject:before{display:none!important;content:none!important}
+.subject-showcase .subject:after,.page .grid .subject:after{background:radial-gradient(circle,var(--subject-tone,var(--accent)) 0%,transparent 70%)!important;opacity:.28!important}
+.subject-showcase .subject h3,.page .grid .subject h3{
+  color:var(--subject-tone,var(--accent))!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  animation:none!important;text-shadow:0 0 16px color-mix(in srgb,var(--subject-tone,var(--accent)) 28%,transparent)!important;
+}
+.subject-showcase .subject-icon,.page .grid .subject-icon{color:var(--subject-tone,var(--accent))!important;background:color-mix(in srgb,var(--subject-tone,var(--accent)) 15%,transparent)!important;border:1px solid color-mix(in srgb,var(--subject-tone,var(--accent)) 55%,transparent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--subject-tone,var(--accent)) 18%,transparent)!important}
+.subject-full-name{display:block;position:relative;z-index:1;margin:0 0 9px;color:#e8edf8;font-size:12px;font-weight:650;letter-spacing:.015em;line-height:1.45}
+.subject-showcase .subject .go,.page .grid .subject .go{border-color:color-mix(in srgb,var(--subject-tone,var(--accent)) 48%,transparent)!important;color:var(--subject-tone,var(--accent))!important;background:color-mix(in srgb,var(--subject-tone,var(--accent)) 8%,transparent)!important;box-shadow:none!important}
+@media(max-width:760px){.subject-full-name{font-size:11px;max-width:100%;overflow-wrap:anywhere}}
+
+
+
+
+/* PHASE 01 FINAL POLISH — subject identities and splash composition */
+.subject-showcase .subject,.page .grid .subject{
+  border:1px solid color-mix(in srgb,var(--accent) 48%,rgba(255,255,255,.12)) !important;
+  background-color:#111827;
+  box-shadow:0 12px 32px rgba(0,0,0,.34),0 0 18px color-mix(in srgb,var(--accent) 14%,transparent) !important;
+  min-height:205px;
+}
+.subject-showcase .subject:before,.page .grid .subject:before{display:none!important;content:none!important;animation:none!important}
+.subject-showcase .subject:after,.page .grid .subject:after{
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%) !important;
+  opacity:.2 !important;filter:blur(26px);
+}
+.subject-showcase .subject-icon,.page .grid .subject-icon{
+  color:var(--accent) !important;background:color-mix(in srgb,var(--accent) 13%,#101827) !important;
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent) !important;
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 20%,transparent) !important;
+}
+.subject-showcase .subject h3,.page .grid .subject h3{
+  color:var(--accent) !important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  animation:none!important;text-shadow:0 0 15px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.subject-full-name{display:block;position:relative;z-index:1;margin:5px 0 8px;color:#f1f5ff;font-size:12px;font-weight:700;letter-spacing:.015em;line-height:1.45}
+.subject-showcase .subject .small,.page .grid .subject .small{color:#c5cede}
+.subject-showcase .subject:hover,.page .grid .subject:hover{
+  border-color:var(--accent)!important;box-shadow:0 18px 42px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--accent) 22%,transparent)!important;
+}
+/* Splash subject visuals are ambient background animations, not boxed cards. */
+.splash-showcase{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;display:block!important;z-index:1!important;pointer-events:none!important;overflow:hidden!important}
+.splash-mini{position:absolute!important;width:190px!important;height:150px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;opacity:.2!important}
+.splash-mini .mini-label{display:none!important}
+.splash-mini.sft-preview{left:5%!important;top:18%!important;transform:rotate(-13deg) scale(1.18)!important}
+.splash-mini.et-preview{right:5%!important;top:17%!important;transform:rotate(9deg) scale(1.25)!important}
+.splash-mini.ict-preview{left:50%!important;bottom:5%!important;transform:translateX(-50%) scale(1.5)!important;opacity:.15!important}
+.splash-inner{z-index:2!important}
+@media(max-width:600px){
+ .subject-showcase .subject,.page .grid .subject{min-height:170px;padding:19px!important}
+ .subject-full-name{font-size:11px}
+ .splash-mini{width:130px!important;height:112px!important;opacity:.15!important}
+ .splash-mini.sft-preview{left:-9%!important;top:13%!important;transform:rotate(-13deg) scale(.9)!important}
+ .splash-mini.et-preview{right:-9%!important;top:13%!important;transform:rotate(9deg) scale(.9)!important}
+ .splash-mini.ict-preview{bottom:2%!important;transform:translateX(-50%) scale(1.05)!important;opacity:.12!important}
+}
+@media(prefers-reduced-motion:reduce){.subject-showcase .subject,.page .grid .subject{animation:none!important;transition:none!important}}
+
+
+/* PHASE 04 — AI assistant interaction states; additive styles only */
+.ai-chat-card{border:1px solid #38dfff38;box-shadow:0 12px 38px #0004,0 0 24px #00dfff0c}
+.ai-chat-card .chatbox{min-height:260px;max-height:52vh;overflow:auto;scroll-behavior:smooth}
+.ai-chat-card .chatinput{display:flex;gap:9px;align-items:center}
+.ai-chat-card .chatinput .field{flex:1;min-width:0}
+.ai-chat-card #sendChat:disabled{opacity:.62;cursor:wait;filter:saturate(.65)}
+.ai-chat-status{margin-top:12px;font:700 9px/1.6 Orbitron,system-ui,sans-serif;letter-spacing:.12em;color:#71eaff}
+.ai-chat-card .notice code{color:#8fefff}
+@media(max-width:520px){.ai-chat-card .chatinput{align-items:stretch}.ai-chat-card .chatinput .btn{padding-inline:13px}.ai-chat-card .chatbox{min-height:220px}}
+@media(prefers-reduced-motion:reduce){.ai-chat-card .chatbox{scroll-behavior:auto}}
+
+/* PHASE 06 — Admin Panel additions; existing styles remain untouched. */
+.admin-hero{position:relative;overflow:hidden;border:1px solid #4b8dff55;border-radius:22px;padding:25px;background:linear-gradient(120deg,#101c35ee,#19132fee 60%,#102a35ee);box-shadow:0 0 32px #2979ff18}
+.admin-hero:after{content:"";position:absolute;width:230px;height:230px;right:-75px;top:-125px;border-radius:50%;background:radial-gradient(circle,#00e5ff55,transparent 68%);filter:blur(8px);pointer-events:none}
+.admin-kicker{font-size:10px;letter-spacing:.2em;color:#7deaff;font-weight:800}
+.admin-hero h1{font-family:Orbitron,system-ui,sans-serif;font-size:clamp(23px,4vw,34px);background:linear-gradient(90deg,#7df3ff,#7d9dff,#d18aff);background-clip:text;color:transparent}
+.admin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.admin-stat{border:1px solid #77baff2b;border-radius:16px;padding:16px;background:linear-gradient(145deg,#111d31dd,#15152add);min-width:0}
+.admin-stat small{color:#aab9d2;font-size:11px}.admin-stat strong{display:block;font:800 25px Orbitron,system-ui,sans-serif;margin-top:9px;color:#9cefff}
+.admin-section{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);margin:14px 0;backdrop-filter:blur(14px)}
+.admin-section h2{font-size:17px;margin:0 0 7px}.admin-section>p{font-size:12px;color:var(--muted);line-height:1.6}
+.admin-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-tool{padding:15px;border:1px solid #7a9dff2b;border-radius:14px;background:#101a2b}.admin-tool b{display:block;margin-bottom:6px}.admin-tool p{font-size:12px;color:var(--muted);line-height:1.55;min-height:38px}
+.admin-announcement{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px;background:#0b1322}.admin-announcement b{display:block}.admin-announcement small{color:var(--muted)}
+.admin-warning{border:1px solid #f0b85a55;background:#f0b85a10;color:#f4d69c;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
+@media(max-width:760px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.admin-hero,.admin-stat{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+ <div class="tech-visual" aria-hidden="true">
+  <div class="tech-symbol atom"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(28 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(-28 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(90 50 50)"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg></div>
+  <div class="tech-symbol gear"><svg viewBox="0 0 100 100"><path d="M43 7h14l4 11 10 4 10-5 10 10-5 10 4 10 11 4v14l-11 4-4 10 5 10-10 10-10-5-10 4-4 11H43l-4-11-10-4-10 5L9 79l5-10-4-10L-1 55V41l11-4 4-10-5-10L19 7l10 5 10-4z" transform="translate(5 5) scale(.9)"/><circle cx="50" cy="50" r="17"/><circle cx="50" cy="50" r="7"/></svg></div>
+  <div class="tech-symbol circuit"><svg viewBox="0 0 120 90"><path d="M5 20h28v22h25v-16h25v34h30M5 70h20V55h25M82 10v16h18M60 42v28h20"/><circle cx="5" cy="20" r="3"/><circle cx="113" cy="60" r="3"/><circle cx="5" cy="70" r="3"/><circle cx="100" cy="10" r="3"/></svg></div>
+  <div class="tech-symbol code">&lt;/&gt;</div>
+ </div>
+ <div class="splash-inner"><div class="gear-loader" aria-hidden="true"><svg viewBox="0 0 100 100" class="gear-main"><defs><linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f4ff"/><stop offset=".45" stop-color="#4b8dff"/><stop offset="1" stop-color="#7c3fc5"/></linearGradient></defs><path d="M42 3h16l3 10 8 4 9-5 11 11-5 9 4 8 10 3v16l-10 3-4 8 5 9-11 11-9-5-8 4-3 10H42l-3-10-8-4-9 5-11-11 5-9-4-8-10-3V43l10-3 4-8-5-9 11-11 9 5 8-4z"/><circle cx="50" cy="50" r="20" fill="#081224"/><circle cx="50" cy="50" r="8"/></svg><svg viewBox="0 0 100 100" class="gear-small"><path d="M42 3h16l3 10 8 4 9-5 11 11-5 9 4 8 10 3v16l-10 3-4 8 5 9-11 11-9-5-8 4-3 10H42l-3-10-8-4-9 5-11-11 5-9-4-8-10-3V43l10-3 4-8-5-9 11-11 9 5 8-4z"/><circle cx="50" cy="50" r="20" fill="#081224"/><circle cx="50" cy="50" r="8"/></svg><svg viewBox="0 0 100 100" class="gear-top"><path d="M42 3h16l3 10 8 4 9-5 11 11-5 9 4 8 10 3v16l-10 3-4 8 5 9-11 11-9-5-8 4-3 10H42l-3-10-8-4-9 5-11-11 5-9-4-8-10-3V43l10-3 4-8-5-9 11-11 9 5 8-4z"/><circle cx="50" cy="50" r="20" fill="#081224"/><circle cx="50" cy="50" r="8"/></svg></div><h1 id="splashTitle" aria-label="A/L ටෙක්">A/L ටෙක්</h1><p>TECH MASTER AI · CREATE BY SAHAN KALPA</p><div class="progress"><i></i></div><span class="small">PREPARING YOUR LEARNING SPACE</span><div class="splash-showcase" aria-label="Science for Technology, Engineering Technology and ICT animated previews">
+  <div class="splash-mini sft-preview"><span class="mini-label">SFT · SCIENCE FOR TECHNOLOGY</span><div class="sft-atom" aria-hidden="true"><i class="orbit"></i><i class="orbit o2"></i><i class="orbit o3"></i><i class="nucleus"></i><i class="electron"></i><i class="electron e2"></i><i class="electron e3"></i></div></div>
+  <div class="splash-mini et-preview"><span class="mini-label">ET · ENGINEERING TECHNOLOGY</span><div class="et-machine" aria-hidden="true"><span class="machine-wheel"></span><span class="machine-wheel second"></span><span class="machine-body"></span><span class="machine-piston"></span><span class="machine-base"></span></div></div>
+  <div class="splash-mini ict-preview"><span class="mini-label">ICT · INFORMATION TECHNOLOGY</span><div class="ict-board" aria-hidden="true"><svg viewBox="0 0 220 70" preserveAspectRatio="none"><path d="M4 18H54V34H85 M4 55H42V45H85 M135 34H170V13H215 M135 45H185V59H215 M110 2V16 M110 54V68"/><circle cx="4" cy="18" r="3"/><circle cx="4" cy="55" r="3"/><circle cx="215" cy="13" r="3"/><circle cx="215" cy="59" r="3"/><circle cx="110" cy="2" r="3"/><circle cx="110" cy="68" r="3"/></svg><span class="ict-chip">ICT</span></div></div>
+ </div></div>
+</div>
+<div id="returnLoader" aria-label="Restoring your previous page"><span class="cricket-ball" aria-hidden="true"></span><span class="restore-label">RESTORING PAGE</span></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">TM</div><div><b>TECH MASTER AI</b><small>LEARN • PRACTICE • MASTER</small></div></div>
+ <section class="creator-profile" aria-label="Creator profile">
+  <div class="creator-kicker">CREATE BY</div>
+  <div class="creator-name">SAHAN KALPA</div>
+  <div class="creator-detail">STUDENT <span>•</span> 2027 A/L BATCH</div>
+  <div class="creator-project"><span>PROJECT</span><b>TECH MASTER AI</b></div>
+ </section>
+ <div class="nav">
+  <div class="nav-label">WORKSPACE</div>
+  <button class="active" data-page="dashboard"><span>◈</span> Dashboard</button>
+  <button data-page="subjects"><span>▦</span> My Subjects</button>
+  <button data-page="lessons"><span>▤</span> Lessons & Notes</button>
+  <button data-page="papers"><span>▧</span> Past & Model Papers</button>
+  <button data-page="exam"><span>◷</span> Exam Simulator</button>
+  <div class="nav-label">INTELLIGENCE</div>
+  <button data-page="tutor"><span>✧</span> AI Tutor</button>
+  <button data-page="solver"><span>∑</span> AI Problem Solver</button>
+  <button data-page="research"><span>⌕</span> Research Center</button>
+  <button data-page="progress"><span>◫</span> My Progress</button>
+  <div class="nav-label">PERSONAL</div>
+  <button data-page="settings"><span>⚙</span> Settings</button>
+  <div class="nav-label">ADMINISTRATION</div>
+  <button data-page="admin"><span>⌘</span> Admin Panel</button>
+ </div>
+ <div class="sidebar-foot"><div class="small">YOUR A/L TARGET</div><b id="sideYear">2027 A/L</b><div class="small" style="margin-top:5px">Technology Stream · Sri Lanka</div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="iconbtn hamb" id="hamb">☰</button><div class="crumb">TECH MASTER AI <span style="color:#ff6a8a">/</span> <span id="crumb">Dashboard</span><span class="page-gears" id="pageGears" aria-label="Loading page"><i>⚙</i><i>⚙</i><i>⚙</i></span></div></div><div class="top-actions"><button class="iconbtn" id="themeBtn" title="Toggle theme">☼</button><button class="profile" id="accountBtn"><span class="avatar" id="avatar">S</span><span class="who" id="userLabel">Student Account</span>⌄</button></div></header>
+ <div id="content"></div>
+</main></div>
+
+<div class="notice-screen" id="sponsorNotice" aria-label="A/L TECH notice">
+ <div class="notice-hud"></div>
+ <div class="notice-circuit" aria-hidden="true">
+  <svg class="left" viewBox="0 0 420 420"><path d="M0 70h95l35 35h75v65h70l45 45h100M0 130h65l35 35h75v65h85l40 40h120M0 300h100l45-45h70v-55h65l45-45h95"/><circle cx="205" cy="170" r="38"/><circle cx="205" cy="170" r="22"/><path d="M205 105v-35m0 200v-35m-65-65h-35m200 0h-35"/></svg>
+  <svg class="right" viewBox="0 0 420 420"><path d="M0 70h95l35 35h75v65h70l45 45h100M0 130h65l35 35h75v65h85l40 40h120M0 300h100l45-45h70v-55h65l45-45h95"/><circle cx="205" cy="170" r="38"/><circle cx="205" cy="170" r="22"/></svg>
+ </div>
+ <section class="notice-panel">
+  <div class="notice-kicker">A/L TECH · CONTENT & CREDITS</div>
+  <h2 class="notice-heading">විශේෂ දැනුම්දීම</h2>
+  <div class="notice-copy" id="noticeTyping">
+   <p class="typed-line">A/L TECH අධ්‍යාපනික වෙබ් අඩවිය වෙත ඔබව සාදරයෙන් පිළිගනිමු!</p>
+   <p class="typed-line">මෙම වෙබ් අඩවියේ ඇතුළත් කර ඇති අධ්‍යයන සටහන් (PDF), පාඩම් සහ අනෙකුත් ඉගෙනුම් සම්පත් අප විසින් නිර්මාණය කරන ලද ඒවා නොවේ.</p>
+   <p class="typed-line">ඒවා අපගේ විෂයයන්ට අදාළ ගෞරවනීය ගුරුවරුන් විසින් සකස් කර ඇති වටිනා අධ්‍යාපනික සම්පත් වේ. එම ගුරුවරුන්ගේ දැනුම, කැපවීම සහ අධ්‍යාපනික සේවය අගය කිරීමේ අරමුණින් මෙහි ඇතුළත් කර ඇත.</p>
+  </div>
+  <div class="notice-names">
+   <div class="notice-name"><b>SFT</b><span>Dipal Samarakoon Sir</span></div>
+   <div class="notice-name"><b>ET</b><span>T.P. Chandana Sir</span></div>
+   <div class="notice-name"><b>ICT</b><span>Sajith Lakshitha Sir</span></div>
+  </div>
+  <div class="notice-copy" id="noticeTypingEnd">
+   <p class="typed-line">මෙම ගුරුභවතුන්ගේ දැනුම සහ අධ්‍යාපනික දායකත්වය වෙනුවෙන් A/L TECH අපගේ හෘදයාංගම ගෞරවය සහ ස්තුතිය පිරිනමමු.</p>
+   <p class="typed-line">සටහන: මෙම අධ්‍යයන සම්පත්වල මුල් අයිතිය සහ හිමිකාරිත්වය ඒවායේ නිර්මාණකරුවන් සතු වේ. ඒවා භාවිත කිරීමේදී අදාළ ගුරුභවතුන්ගේ හිමිකම් සහ අවසරයන්ට ගරු කරන්න.</p>
+  </div>
+  <div class="notice-foot">LEARN · BUILD · ACHIEVE</div>
+  <button class="notice-continue" id="noticeContinue" type="button">I UNDERSTAND &amp; CONTINUE</button>
+ </section>
+</div>
+
+<div class="auth-transition hidden" id="authTransition" aria-live="polite"><div class="auth-transition-card"><div class="auth-orbit"><i></i><i></i><i></i></div><strong>A/L TECH</strong><span>SECURE ACCESS INITIALIZING</span><div class="auth-loadbar"><i></i></div></div></div>
+<style>
+.auth-transition{position:fixed;inset:0;z-index:115;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 20% 20%,rgba(0,229,255,.18),transparent 35%),radial-gradient(ellipse at 80% 75%,rgba(138,46,255,.2),transparent 38%),#040814;color:#eefaff}
+.auth-transition-card{width:min(390px,100%);text-align:center;padding:34px 24px;border:1px solid rgba(0,229,255,.28);border-radius:22px;background:rgba(7,15,32,.88);box-shadow:0 0 55px rgba(0,229,255,.12)}
+.auth-transition-card strong{display:block;margin:18px 0 8px;font:800 26px Orbitron,system-ui,sans-serif;letter-spacing:.08em;background:linear-gradient(90deg,#00e5ff,#2979ff,#a56bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-transition-card span{font-size:10px;letter-spacing:.2em;color:#aabbd8}
+.auth-orbit{width:54px;height:54px;margin:auto;position:relative;border:2px solid rgba(0,229,255,.18);border-top-color:#00e5ff;border-radius:50%;animation:authSpin 1s linear infinite}
+.auth-orbit i{position:absolute;width:8px;height:8px;border-radius:50%;background:#8a2eff;box-shadow:0 0 12px #8a2eff;top:3px;left:5px}.auth-orbit i:nth-child(2){top:auto;left:auto;right:-2px;bottom:8px;background:#00e5ff;box-shadow:0 0 12px #00e5ff}.auth-orbit i:nth-child(3){top:22px;left:22px;width:6px;height:6px;background:#fff}
+.auth-loadbar{height:3px;margin:22px auto 0;max-width:240px;background:#18253e;border-radius:9px;overflow:hidden}.auth-loadbar i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#00e5ff,#8a2eff);animation:authLoad .85s ease-in-out infinite alternate}
+@keyframes authSpin{to{transform:rotate(360deg)}}@keyframes authLoad{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
+@media(prefers-reduced-motion:reduce){.auth-orbit,.auth-loadbar i{animation:none}}
+
+/* AI PLATFORM HUB — isolated warm yellow / pearl-white theme; scoped only to this new section. */
+.ai-platform-hub{margin:24px 0 8px;padding:clamp(18px,3vw,28px);border:1px solid rgba(238,202,104,.42);border-radius:24px;background:radial-gradient(ellipse at 12% 0%,rgba(255,231,158,.16),transparent 42%),linear-gradient(135deg,#191a1b 0%,#242321 55%,#17191b 100%);box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);color:#fffdf5;overflow:hidden;position:relative}
+.ai-platform-hub:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.035) 48%,transparent 72%);transform:translateX(-100%);animation:aiHubSheen 9s ease-in-out infinite}
+@keyframes aiHubSheen{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.ai-hub-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1;margin-bottom:18px}.ai-hub-kicker{font:700 10px/1.5 Orbitron,monospace;letter-spacing:.17em;color:#f4d77f}.ai-hub-heading h2{margin:7px 0 4px;font:800 clamp(20px,3vw,27px)/1.25 Orbitron,system-ui,sans-serif;letter-spacing:.025em;color:#fffdf5}.ai-hub-heading p{margin:0;color:#e3dcc8;font-size:13px}.ai-hub-spark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;border:1px solid #f4d77f66;background:linear-gradient(145deg,#fff4c633,#f4d77f12);color:#ffe8a2;font-size:29px;box-shadow:0 0 25px #f4d77f22;animation:aiHubFloat 3.8s ease-in-out infinite}@keyframes aiHubFloat{50%{transform:translateY(-5px) rotate(8deg)}}
+/* AI FINDER — standalone animated search bar */
+.ai-finder{position:relative;z-index:2;margin:0 0 17px;padding:2px;border-radius:18px;background:linear-gradient(100deg,#00e5ff,#7865ff,#ff4fc8,#ffd166,#00e5ff);background-size:260% 100%;animation:aiFinderFlow 6s linear infinite;box-shadow:0 0 22px rgba(0,229,255,.17),0 0 30px rgba(166,90,255,.12)}
+.ai-finder-inner{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 16px;border-radius:16px;background:linear-gradient(110deg,#090f20,#11162b 58%,#171027);position:relative;overflow:hidden}
+.ai-finder-inner:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.09) 48%,transparent 72%);transform:translateX(-120%);animation:aiFinderShine 4.5s ease-in-out infinite;pointer-events:none}
+.ai-finder-icon{font-size:23px;color:#7cecff;text-shadow:0 0 13px #00d9ff;position:relative}
+.ai-finder-input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#f4f7ff!important;font-size:14px!important;padding:15px 0!important;box-shadow:none!important;margin:0!important;position:relative}
+.ai-finder-input::placeholder{color:#9eabc7}
+.ai-finder-label{font:700 9px Orbitron,monospace;letter-spacing:.13em;color:#d9caff;white-space:nowrap;position:relative}
+.ai-finder-count{font-size:10px;color:#8feaff;white-space:nowrap;position:relative}
+.ai-platform-card.ai-filter-hidden{display:none}
+.ai-finder-empty{display:none;position:relative;z-index:1;padding:16px;text-align:center;color:#e5d8ff;border:1px dashed rgba(164,128,255,.45);border-radius:14px;background:rgba(100,70,180,.08);font-size:12px}
+@keyframes aiFinderFlow{to{background-position:260% 0}}@keyframes aiFinderShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ai-platform-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;z-index:1}.ai-platform-card{min-width:0;min-height:155px;padding:16px 13px 13px;border:1px solid rgba(255,246,220,.2);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.045));color:#fffdf5;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease;position:relative;overflow:hidden}.ai-platform-card:after{content:"";position:absolute;width:100px;height:100px;right:-48px;top:-50px;border-radius:50%;background:var(--hub-accent);filter:blur(32px);opacity:.23;transition:opacity .25s}.ai-platform-card:hover,.ai-platform-card:focus-visible{transform:translateY(-5px);border-color:var(--hub-accent);background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.07));box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 18px color-mix(in srgb,var(--hub-accent) 20%,transparent);outline:none}.ai-platform-card:hover:after{opacity:.5}.ai-platform-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff9e8,#ead9a9);color:#29271f;font-size:25px;font-weight:800;box-shadow:0 5px 15px rgba(0,0,0,.2);position:relative;z-index:1}.ai-platform-name{font-weight:800;font-size:15px;position:relative;z-index:1}.ai-platform-desc{font-size:11px;line-height:1.45;color:#e4ddca;min-height:31px;position:relative;z-index:1}.ai-platform-open{margin-top:auto;color:#ffe29a;font-size:11px;font-weight:700;position:relative;z-index:1}.ai-chatgpt{--hub-accent:#d8c98e}.ai-gemini{--hub-accent:#f3d77c}.ai-copilot{--hub-accent:#c6d9d2}.ai-claude{--hub-accent:#e6b98f}.ai-perplexity{--hub-accent:#b7d7cf}.ai-hub-note{position:relative;z-index:1;margin-top:14px;color:#cfc7b4;font-size:10px;line-height:1.6}
+@media(max-width:1000px){.ai-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.ai-platform-hub{border-radius:19px;padding:17px}.ai-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ai-platform-card{min-height:148px;padding:13px 11px}.ai-platform-name{font-size:14px}.ai-platform-desc{font-size:10px}.ai-hub-spark{width:40px;height:40px}}@media(prefers-reduced-motion:reduce){.ai-platform-hub:before,.ai-hub-spark{animation:none!important}.ai-platform-card{transition:none}}
+
+/* AI FINDER PREMIUM VISUAL UPGRADE — only the AI search bar is restyled. */
+.ai-finder{margin:4px 0 20px;padding:2px;border-radius:21px;background:conic-gradient(from 0deg,#00f5ff,#5865ff,#c44dff,#ff4fb8,#ffd166,#00f5ff);background-size:200% 200%;animation:aiFinderFlow 5s linear infinite,aiFinderPulse 3.2s ease-in-out infinite;box-shadow:0 0 14px rgba(0,245,255,.28),0 0 34px rgba(164,77,255,.2),0 0 52px rgba(255,79,184,.09)}
+.ai-finder-inner{min-height:70px;padding:0 19px;border-radius:19px;background:radial-gradient(ellipse at 0% 50%,rgba(0,229,255,.13),transparent 38%),radial-gradient(ellipse at 100% 50%,rgba(196,77,255,.14),transparent 40%),linear-gradient(110deg,#050b1b,#0b1025 55%,#170d27)}
+.ai-finder-inner:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.45;animation:aiFinderScan 4s ease-in-out infinite;pointer-events:none}
+.ai-finder:focus-within{box-shadow:0 0 0 3px rgba(0,229,255,.12),0 0 22px rgba(0,245,255,.42),0 0 48px rgba(196,77,255,.27)}
+.ai-finder-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(124,236,255,.34);border-radius:12px;background:linear-gradient(145deg,rgba(0,229,255,.2),rgba(138,46,255,.2));font-size:25px;color:#a9f7ff;text-shadow:0 0 14px #00e5ff;box-shadow:inset 0 0 14px rgba(0,229,255,.1),0 0 15px rgba(0,229,255,.12)}
+.ai-finder-input{font-size:15px!important;letter-spacing:.02em;caret-color:#00f5ff}
+.ai-finder-input::placeholder{color:#aebbd8;opacity:1}
+.ai-finder-label{padding:8px 11px;border:1px solid rgba(205,164,255,.34);border-radius:999px;background:linear-gradient(100deg,rgba(0,229,255,.12),rgba(196,77,255,.17));color:#eadbff;text-shadow:0 0 12px rgba(196,77,255,.45);font-size:9px}
+.ai-finder-count{padding:7px 9px;border:1px solid rgba(143,234,255,.24);border-radius:9px;background:rgba(0,229,255,.08);color:#a8f4ff;font:700 10px Orbitron,monospace}
+@keyframes aiFinderPulse{50%{filter:saturate(1.25) brightness(1.12)}}
+@keyframes aiFinderScan{0%,100%{transform:translateX(-35%);opacity:0}45%{transform:translateX(35%);opacity:.65}}
+@media(max-width:600px){.ai-finder-inner{min-height:64px;padding:0 12px;gap:9px}.ai-finder-icon{width:34px;height:34px;flex-basis:34px}.ai-finder-input{font-size:13px!important}.ai-finder-label{font-size:8px;padding:7px 8px}.ai-finder-count{font-size:9px;padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){.ai-finder,.ai-finder-inner:after{animation:none!important}}
+
+
+/* AI FINDER FINAL POLISH — icon clarity and compact-screen fit. */
+.ai-finder-icon svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(0,229,255,.65))}
+.ai-finder-input:focus-visible{outline:none!important}
+.ai-platform-card.ai-filter-hidden{display:none!important}
+@media(max-width:420px){.ai-finder-inner{gap:7px;padding:0 9px}.ai-finder-label{letter-spacing:.07em;padding:6px 7px}.ai-finder-count{padding:5px 6px;font-size:8px}.ai-finder-input{font-size:12px!important}.ai-finder-icon{width:32px;height:32px;flex-basis:32px}}
+@media(prefers-reduced-motion:reduce){.ai-finder{animation:none!important}.ai-finder-inner:before,.ai-finder-inner:after{animation:none!important}}
+
+/* TEACHER CHANNELS HUB — additive section; existing dashboard styles remain untouched. */
+.teacher-channel-hub{margin:22px 0 8px;padding:clamp(18px,3vw,26px);border:1px solid rgba(255,255,255,.13);border-radius:23px;background:linear-gradient(135deg,rgba(15,25,43,.96),rgba(10,16,30,.96));box-shadow:0 15px 38px rgba(0,0,0,.2);color:#f4f8ff;position:relative;overflow:hidden}
+.teacher-channel-hub:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 90% 5%,rgba(255,60,60,.12),transparent 34%);pointer-events:none}
+.teacher-hub-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.teacher-hub-head h2{margin:5px 0;font:800 clamp(19px,3vw,25px) Orbitron,system-ui,sans-serif;letter-spacing:.03em}.teacher-hub-head p{margin:0;color:#aebbd0;font-size:12px}.teacher-hub-kicker{font:700 9px Orbitron,monospace;letter-spacing:.16em;color:#ff8585}
+.teacher-channel-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.teacher-channel-card{display:flex;align-items:center;gap:13px;min-width:0;padding:15px;border-radius:17px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));color:#f7f9ff;text-decoration:none;transition:transform .22s,border-color .22s,box-shadow .22s}.teacher-channel-card[href]:hover,.teacher-channel-card[href]:focus-visible{transform:translateY(-4px);border-color:#ff6464;box-shadow:0 10px 25px rgba(255,45,45,.13);outline:none}.teacher-yt-icon{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ff5555,#c91525);color:white;font-size:22px;font-weight:800;box-shadow:0 6px 17px rgba(255,40,40,.22)}.teacher-channel-info{min-width:0}.teacher-channel-info b{display:block;font-size:14px}.teacher-channel-info small{display:block;margin-top:4px;color:#aebbd0;font-size:10px}.teacher-channel-action{display:block;margin-top:6px;color:#ff9a9a;font-size:10px;font-weight:800;letter-spacing:.04em}.teacher-channel-pending{opacity:.72;border-style:dashed}.teacher-channel-pending .teacher-yt-icon{background:linear-gradient(145deg,#596579,#303b50);box-shadow:none}.teacher-channel-note{position:relative;margin-top:12px;color:#9eabc0;font-size:10px;line-height:1.6}
+@media(max-width:700px){.teacher-channel-grid{grid-template-columns:1fr}.teacher-channel-card{padding:13px}.teacher-hub-head{align-items:flex-start}}@media(prefers-reduced-motion:reduce){.teacher-channel-card{transition:none}}
+
+
+/* AUTOMOBILE WORLD — replaces only the old dashboard stats and duplicate subject shortcut block. */
+.auto-motion-hub{margin:24px 0 22px;padding:clamp(18px,3vw,28px);border:1px solid rgba(239,193,100,.28);border-radius:25px;background:radial-gradient(ellipse at 88% 0%,rgba(238,166,64,.13),transparent 35%),linear-gradient(135deg,#101a2a 0%,#111827 55%,#171923 100%);box-shadow:0 18px 45px #0005,inset 0 1px #ffffff12;overflow:hidden;position:relative}
+.auto-motion-hub:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff08 48%,transparent 70%);transform:translateX(-110%);animation:autoSheen 9s ease-in-out infinite}@keyframes autoSheen{0%,58%{transform:translateX(-110%)}88%,100%{transform:translateX(110%)}}
+.auto-motion-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;position:relative;z-index:1}.auto-kicker{font:700 9px Orbitron,monospace;letter-spacing:.18em;color:#f0c36e}.auto-motion-head h2{margin:7px 0 5px;font:800 clamp(20px,3vw,28px) Orbitron,system-ui,sans-serif;letter-spacing:.035em;color:#fff3d5}.auto-motion-head p{margin:0;color:#b9c4d3;font-size:12px;line-height:1.7}.auto-head-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:17px;border:1px solid #efc36a55;background:#efc36a12;font-size:27px;box-shadow:0 0 25px #efc36a18;animation:autoFloat 3s ease-in-out infinite}@keyframes autoFloat{50%{transform:translateY(-5px) rotate(5deg)}}
+.auto-feature{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr);gap:12px;position:relative;z-index:1;border:1px solid #ffffff16;border-radius:20px;background:linear-gradient(115deg,#ffffff0c,#ffffff03);overflow:hidden}.auto-feature-copy{padding:clamp(16px,2.5vw,25px);align-self:center}.auto-live{display:inline-flex;align-items:center;gap:7px;color:#f3cf86;font:700 9px Orbitron,monospace;letter-spacing:.12em}.auto-live i{width:7px;height:7px;border-radius:50%;background:#f1bd55;box-shadow:0 0 10px #f1bd55;animation:autoPulse 1.4s infinite}@keyframes autoPulse{50%{opacity:.35;transform:scale(.7)}}.auto-feature-copy h3{font:800 clamp(17px,2.2vw,24px) Orbitron,system-ui,sans-serif;color:#fff0cc;margin:13px 0 9px}.auto-feature-copy p{font-size:12px;line-height:1.8;color:#c1cbd8;margin:0}.auto-feature-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.auto-feature-tags span{font:700 8px Orbitron,monospace;letter-spacing:.08em;padding:7px 9px;border:1px solid #e9bd6b44;border-radius:20px;color:#efd29a;background:#e9bd6b0d}
+.auto-car-stage{min-height:230px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 68%,#d99a3c26,transparent 48%),linear-gradient(180deg,#162b3b,#101827 70%)}.auto-skyline{position:absolute;inset:20px 0 54px;display:flex;align-items:flex-end;justify-content:space-around;opacity:.3}.auto-skyline i{width:9%;height:42%;border:1px solid #9fb8c6;background:repeating-linear-gradient(0deg,transparent 0 12px,#b9d2dc22 13px 14px);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.auto-skyline i:nth-child(2){height:65%;width:12%}.auto-skyline i:nth-child(3){height:52%}.auto-skyline i:nth-child(4){height:75%;width:11%}.auto-skyline i:nth-child(5){height:38%}.auto-road{position:absolute;bottom:26px;left:-10%;width:120%;height:34px;background:#080e18;border-top:2px solid #e3bb70aa;transform:perspective(100px) rotateX(8deg)}.auto-road b{position:absolute;left:0;right:0;top:15px;height:3px;background:repeating-linear-gradient(90deg,#f8dda0 0 38px,transparent 38px 76px);animation:autoRoad 1s linear infinite}@keyframes autoRoad{to{background-position:76px 0}}.auto-car-svg{position:relative;z-index:2;width:min(95%,560px);height:auto;overflow:visible;filter:drop-shadow(0 12px 14px #0008);animation:autoDrive 3.8s ease-in-out infinite}@keyframes autoDrive{0%,100%{transform:translateX(-5px) translateY(2px)}50%{transform:translateX(7px) translateY(-3px)}}.auto-wheel{transform-box:fill-box;transform-origin:center;animation:autoWheelSpin 1.1s linear infinite}@keyframes autoWheelSpin{to{transform:rotate(360deg)}}.auto-light-trail{position:absolute;z-index:1;left:8%;right:10%;bottom:59px;height:2px;background:linear-gradient(90deg,transparent,#f5d28a,transparent);filter:blur(3px);animation:autoTrail 2.1s ease-in-out infinite}@keyframes autoTrail{50%{opacity:.3;transform:scaleX(.72)}}
+.auto-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;position:relative;z-index:1}.auto-video-card{min-width:0;display:flex;flex-direction:column;text-decoration:none;color:#f7f4ec;border:1px solid #ffffff18;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#ffffff0c,#ffffff04);transition:transform .22s,border-color .22s,box-shadow .22s}.auto-video-card:hover,.auto-video-card:focus-visible{transform:translateY(-4px);border-color:#e7bb6b99;box-shadow:0 12px 25px #0005,0 0 17px #e7bb6b17;outline:none}.auto-video-art{height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#ffffff18,transparent 42%),linear-gradient(135deg,#26374a,#111b2b)}.auto-video-art:before,.auto-video-art:after{content:"";position:absolute;border:1px solid #e8c27b40;border-radius:50%;width:150px;height:150px;animation:autoRing 8s linear infinite}.auto-video-art:after{width:205px;height:205px;animation-direction:reverse}@keyframes autoRing{to{transform:rotate(360deg) scale(1.05)}}.auto-video-art b{position:relative;z-index:1;font-size:35px;color:#f2cd83;text-shadow:0 0 18px #e6b85b66}.auto-video-art i{position:relative;z-index:1;font:700 8px Orbitron,monospace;letter-spacing:.13em;color:#fff0cc;font-style:normal}.auto-electric .auto-video-art{background:radial-gradient(circle at 50% 45%,#56b9cf35,transparent 45%),linear-gradient(135deg,#173b4b,#111b2b)}.auto-design .auto-video-art{background:radial-gradient(circle at 50% 45%,#d59a4933,transparent 45%),linear-gradient(135deg,#42302a,#111b2b)}.auto-video-meta{display:flex;flex-direction:column;gap:5px;padding:12px}.auto-video-meta b{font-size:12px}.auto-video-meta small{font-size:10px;line-height:1.5;color:#aebacc}.auto-video-meta em{margin-top:5px;font:700 8px Orbitron,monospace;letter-spacing:.08em;color:#f0c979;font-style:normal}.auto-gallery-note{margin-top:12px;color:#8f9db0;font-size:10px;line-height:1.6;position:relative;z-index:1}
+@media(max-width:760px){.auto-feature{grid-template-columns:1fr}.auto-feature-copy{padding-bottom:8px}.auto-car-stage{min-height:190px}.auto-video-grid{grid-template-columns:1fr}.auto-video-card{display:grid;grid-template-columns:38% 1fr}.auto-video-art{height:100%;min-height:115px}.auto-video-meta{justify-content:center}.auto-motion-head{align-items:flex-start}}@media(prefers-reduced-motion:reduce){.auto-motion-hub:before,.auto-head-icon,.auto-live i,.auto-road b,.auto-car-svg,.auto-wheel,.auto-light-trail,.auto-video-art:before,.auto-video-art:after{animation:none!important}.auto-video-card{transition:none}}
+/* PHASE 01 UI FIX — keep SFT / ET / ICT intro visuals atmospheric, with no mini cards or labels. */
+.splash .splash-showcase{position:fixed;inset:0;width:auto;height:auto;margin:0;display:block;z-index:1;pointer-events:none;overflow:hidden}
+.splash .splash-mini{position:absolute;width:190px;height:150px;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible;opacity:.24}
+.splash .splash-mini .mini-label{display:none!important}
+.splash .splash-mini.sft-preview{left:5%;top:18%;transform:rotate(-13deg) scale(1.18)}
+.splash .splash-mini.et-preview{right:5%;top:17%;transform:rotate(9deg) scale(1.25)}
+.splash .splash-mini.ict-preview{left:50%;bottom:5%;transform:translateX(-50%) scale(1.5);opacity:.17}
+.splash .splash-inner{position:relative;z-index:2}
+@media(max-width:600px){.splash .splash-mini{width:130px;height:112px;opacity:.16}.splash .splash-mini.sft-preview{left:-9%;top:13%;transform:rotate(-13deg) scale(.9)}.splash .splash-mini.et-preview{right:-9%;top:13%;transform:rotate(9deg) scale(.9)}.splash .splash-mini.ict-preview{bottom:2%;transform:translateX(-50%) scale(1.05);opacity:.13}}
+@media(prefers-reduced-motion:reduce){.splash .splash-mini{animation:none!important}}
+
+/* Creator identity card — additive only; existing navigation and layout remain intact. */
+.creator-profile{position:relative;isolation:isolate;overflow:hidden;margin:17px 13px 19px;padding:15px 13px 14px;border:1px solid transparent;border-radius:16px;background:linear-gradient(145deg,rgba(9,24,43,.98),rgba(17,17,43,.97)) padding-box,linear-gradient(125deg,#00e5ff,#2979ff 38%,#8a2eff 72%,#ff4fc8) border-box;box-shadow:0 8px 24px #0004,0 0 18px #00dfff16,inset 0 1px #ffffff12;animation:creatorEnter .8s cubic-bezier(.2,.75,.2,1) both}
+.creator-profile:before{content:"";position:absolute;z-index:-1;inset:-65%;background:conic-gradient(from 0deg,transparent 0 54%,#00e5ff22 63%,#8a2eff30 70%,transparent 78%);animation:creatorOrbit 10s linear infinite}
+.creator-profile:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0% 0%,#00e5ff20,transparent 58%),radial-gradient(ellipse at 100% 100%,#a855f722,transparent 55%);pointer-events:none}
+.creator-kicker{font:800 8px Orbitron,system-ui,sans-serif;letter-spacing:.25em;color:#7ceeff;text-shadow:0 0 12px #00e5ff77}
+.creator-name{margin:8px 0 6px;font:900 clamp(13px,1.15vw,16px) Orbitron,system-ui,sans-serif;letter-spacing:.055em;white-space:nowrap;background:linear-gradient(95deg,#f7ffff 0%,#70edff 32%,#8b9cff 63%,#d4a0ff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:creatorGradient 5s ease-in-out infinite;text-shadow:0 0 18px #00dfff18}
+.creator-detail{font:700 8px Orbitron,system-ui,sans-serif;letter-spacing:.055em;line-height:1.7;color:#c5d4eb;white-space:nowrap}.creator-detail span{color:#70eaff;padding:0 3px}
+.creator-project{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid #8ddfff26}.creator-project span{font:800 7px Orbitron,system-ui,sans-serif;letter-spacing:.22em;color:#9aadd0}.creator-project b{font:800 9px Orbitron,system-ui,sans-serif;letter-spacing:.045em;color:#e7eaff;text-shadow:0 0 12px #8a5cff55}
+@keyframes creatorEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes creatorOrbit{to{transform:rotate(360deg)}}@keyframes creatorGradient{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@media(max-width:760px){.creator-profile{margin:14px 12px 16px;padding:13px 12px}.creator-name{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.creator-profile,.creator-profile:before,.creator-name{animation:none!important}}
+
+/* PHASE 05 — Student dashboard additions (strictly additive). */
+.student-command{margin:22px 0;padding:clamp(16px,2.5vw,24px);border:1px solid #65dfff35;border-radius:22px;background:radial-gradient(ellipse at 8% 0%,#00e5ff13,transparent 38%),radial-gradient(ellipse at 100% 100%,#8a2eff18,transparent 42%),linear-gradient(135deg,#101a2bdf,#111326e8);box-shadow:0 16px 42px #0005,inset 0 1px #ffffff12;position:relative;overflow:hidden}
+.student-command:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;background:linear-gradient(110deg,transparent 45%,#ffffff08 50%,transparent 55%);animation:studentSheen 12s ease-in-out infinite}
+@keyframes studentSheen{0%,65%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
+.student-dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}.student-dash-head h2{margin:5px 0 4px;font:800 clamp(17px,2.2vw,23px) Orbitron,system-ui,sans-serif;background:linear-gradient(90deg,#e9ffff,#62eaff,#b58aff);background-clip:text;-webkit-background-clip:text;color:transparent}.student-dash-head p{margin:0;color:#aabbd5;font-size:12px}.student-dash-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:13px;margin-top:16px;position:relative;z-index:1}.student-panel{min-width:0;padding:15px;border:1px solid #8ccfff24;border-radius:16px;background:#080f20a8}.student-panel h3{margin:0 0 12px;font-size:13px;color:#dff8ff}.study-entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.study-entry input{width:100px;max-width:35%;padding:10px;border-radius:10px;border:1px solid #68dfff55;background:#080d19;color:#fff}.study-entry button,.goal-entry button{padding:10px 13px;border-radius:10px;border:1px solid #55dfff66;background:linear-gradient(100deg,#087f9b,#3946a5);font-weight:700;font-size:11px}.student-statline{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:#9fb2ce;font-size:11px}.student-statline b{color:#eafaff;font-size:15px}.week-bars{height:104px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end}.week-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.week-day i{display:block;width:min(22px,75%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#00e5ff,#526dff,#9b55dc);box-shadow:0 0 12px #00cfff2a}.week-day small{font-size:9px;color:#8ea2bf}.goal-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.goal-entry input{width:90px;padding:8px;border-radius:9px;border:1px solid #68dfff55;background:#080d19;color:#fff}.goal-track{height:7px;border-radius:20px;background:#26324a;overflow:hidden;margin:12px 0 7px}.goal-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00e5ff,#2979ff,#a855f7);border-radius:20px;transition:width .5s}.recent-study{margin:0;padding-left:18px;color:#aebed5;font-size:11px;line-height:1.8}.student-empty{color:#8094b2;font-size:11px}.student-dash-note{margin-top:12px;color:#8296b5;font-size:10px;position:relative;z-index:1}
+@media(max-width:700px){.student-dash-grid{grid-template-columns:1fr}.student-dash-head{flex-direction:column}.student-command{padding:15px}}
+@media(prefers-reduced-motion:reduce){.student-command:after{animation:none}}
+
+</style>
+<div class="overlay hidden" id="auth"><div class="modal"><button type="button" id="temporarySkip" class="temporary-skip" title="Skip sign in for this session" aria-label="Skip sign in for this session">↷ <span>SKIP FOR NOW</span></button><div class="tag">WELCOME TO YOUR LEARNING SPACE</div><h2 id="authTitle">Sign in</h2><p id="authDesc">Continue your A/L Technology learning journey.</p><div id="authFields"><label class="small">Username / Email</label><input class="field" name="identity" autocomplete="username" placeholder="Enter username or email"><label class="small">Password</label><input class="field" name="password" type="password" autocomplete="current-password" placeholder="Enter password"><div class="forgot-row"><a href="#" id="forgot">Forgot password?</a></div></div><div class="modal-actions"><button class="btn" id="authSubmit">Sign in</button></div><a href="#" id="switchAuth" class="create-option">Create account</a><div class="small" style="margin-top:14px">DEMO MODE: credentials are not verified or stored. Do not enter a real password. A secure backend is required for real accounts.</div></div></div>
+<div class="overlay hidden" id="yearModal"><div class="modal"><div class="tag">PERSONALISE YOUR PLAN</div><h2>Select your A/L year</h2><p>ඔබගේ විභාග වර්ෂය තෝරන්න.</p><div class="year-grid"><button class="year" data-year="2027">2027 A/L</button><button class="year" data-year="2028">2028 A/L</button><button class="year" data-year="2029">2029 A/L</button></div></div></div>
+<div class="overlay hidden" id="accountModal"><div class="modal"><h2>Account & Settings</h2><p>Demo student profile</p><div class="listrow"><span>Account</span><b id="modalUser">Student</b></div><div class="listrow"><span>Theme</span><b>Dark / Light</b></div><div class="modal-actions"><button class="btn secondary" id="modalTheme">Toggle theme</button><button class="btn secondary" id="logoutBtn">Sign out</button><button class="btn" id="closeAccount">Close</button></div></div></div>
+
+<div class="overlay hidden" id="libraryModal" onclick="if(event.target===this)closeLibrary()">
+ <div class="modal" style="width:min(850px,100%);max-height:88vh;overflow:auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+   <div><div class="tag">TECH MASTER AI · LEARNING LIBRARY</div><h2 id="libraryTitle">Learning Resource</h2></div>
+   <button class="iconbtn" onclick="closeLibrary()">✕</button>
+  </div>
+  <div id="libraryBody" style="line-height:1.8"></div>
+ </div>
+</div>
+
+<script src="./config.js"></script>
+<script>
+const content=document.getElementById('content');let selectedYear=localStorage.getItem('alTechSelectedYear')||'2027',selectedSubject='SFT',username='Student',currentPage='dashboard';
+const subjects=[{id:'SFT',name:'Science for Technology',icon:'⚛',color:'#62eaff',desc:'විද්‍යාව, ගණනය කිරීම් සහ තාක්ෂණික සංකල්ප.'},{id:'ET',name:'Engineering Technology',icon:'⚙',color:'#ffbd78',desc:'ඉංජිනේරු සංකල්ප, යන්ත්‍රණ සහ තාක්ෂණික චිත්‍ර.'},{id:'ICT',name:'Information & Communication Technology',icon:'⌘',color:'#c09aff',desc:'පරිගණක, ජාල, දත්ත සහ මෘදුකාංග තාක්ෂණය.'}];
+const modules=['Complete Theory Lessons','Master Notes','Short Notes','Past Papers','Model Papers','Chapter Questions','Worked Examples','Revision Tests'];
+const LEARNING_PROGRESS_KEY='alTechLearningProgressV1';
+function readLearningProgress(){try{return JSON.parse(localStorage.getItem(LEARNING_PROGRESS_KEY)||'{}')}catch(e){return {}}}
+function learningItemKey(subject,module,index){return [subject,module,index].join('::')}
+function isLearningItemDone(subject,module,index){return !!readLearningProgress()[learningItemKey(subject,module,index)]}
+function setLearningItemDone(subject,module,index,done){const progress=readLearningProgress(),key=learningItemKey(subject,module,index);if(done)progress[key]={done:true,updatedAt:new Date().toISOString()};else delete progress[key];localStorage.setItem(LEARNING_PROGRESS_KEY,JSON.stringify(progress));openModule(module)}
+function getLearningStats(subject){const progress=readLearningProgress(),keys=Object.keys(progress).filter(k=>k.startsWith(subject+'::'));const total=Object.values(learningLibrary[subject]||{}).reduce((n,items)=>n+(Array.isArray(items)?items.length:0),0);return {done:keys.length,total,pct:total?Math.round(keys.length/total*100):0}}
+function setPage(p){const gears=document.getElementById('pageGears');gears.classList.add('active');currentPage=p;try{localStorage.setItem('alTechLastPage',p)}catch(e){}document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=p.replace(/^\w/,c=>c.toUpperCase());document.getElementById('sidebar').classList.remove('open');render();window.clearTimeout(window.__pageGearTimer);window.__pageGearTimer=window.setTimeout(()=>gears.classList.remove('active'),520)}
+function cardSubject(s){return `<div class="card subject subject-${s.id.toLowerCase()} subject-entrance-${s.id.toLowerCase()}" style="--accent:${s.color}" role="button" tabindex="0" aria-label="Open ${s.id} — ${s.name}" onclick="openSubjectAnimated(event,'${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSubjectAnimated(event,'${s.id}')}"><span class="go">↗</span><div class="subject-icon">${s.icon}</div><h3>${s.id}</h3><span class="subject-full-name">${s.name}</span><p>${s.desc}</p></div>`}
+function updateExamTracker(){const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const start=new Date(Number(selectedYear),7,1);let months=0,days=0;if(start>today){let cursor=new Date(today);while(true){const nextMonth=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);const day=Math.min(today.getDate(),new Date(nextMonth.getFullYear(),nextMonth.getMonth()+1,0).getDate());const next=new Date(nextMonth.getFullYear(),nextMonth.getMonth(),day);if(next>start)break;cursor=next;months++;}days=Math.round((start-cursor)/86400000);}const m=document.getElementById('examMonths'),d=document.getElementById('examDays');if(m)m.textContent=months;if(d)d.textContent=days;const allStats=subjects.map(x=>getLearningStats(x.id)),total=allStats.reduce((n,x)=>n+x.total,0),done=allStats.reduce((n,x)=>n+x.done,0),left=Math.max(0,total-done),pct=total?Math.min(100,Math.round(done/total*100)):0;const t=document.getElementById('lessonTotal'),c=document.getElementById('lessonDone'),l=document.getElementById('lessonLeft'),p=document.getElementById('studyPercent'),b=document.getElementById('studyBar');if(t)t.textContent=total;if(c)c.textContent=done;if(l)l.textContent=left;if(p)p.textContent=pct+'%';if(b)b.style.width=pct+'%'}
+
+const STUDY_TIME_KEY='alTechStudyTimeV1',STUDY_GOAL_KEY='alTechDailyGoalV1';
+function readStudyTime(){try{return JSON.parse(localStorage.getItem(STUDY_TIME_KEY)||'{}')}catch(e){return {}}}
+function localDateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function getStudyMinutes(key){const data=readStudyTime();return Number(data[key]||0)}
+function addStudyMinutes(){const input=document.getElementById('studyMinutesInput'),mins=Number(input&&input.value);if(!Number.isInteger(mins)||mins<1||mins>1440){alert('මිනිත්තු 1 සිට 1440 දක්වා නිවැරදි අගයක් ඇතුළත් කරන්න.');return}const data=readStudyTime(),key=localDateKey();data[key]=(Number(data[key])||0)+mins;localStorage.setItem(STUDY_TIME_KEY,JSON.stringify(data));input.value='';renderStudentDashboard()}
+function saveStudyGoal(){const input=document.getElementById('dailyGoalInput'),goal=Number(input&&input.value);if(!Number.isInteger(goal)||goal<10||goal>1440){alert('දෛනික ඉලක්කය මිනිත්තු 10–1440 අතර විය යුතුයි.');return}localStorage.setItem(STUDY_GOAL_KEY,String(goal));renderStudentDashboard()}
+function renderStudentDashboard(){const today=localDateKey(),goal=Math.max(10,Math.min(1440,Number(localStorage.getItem(STUDY_GOAL_KEY)||90))),todayMins=getStudyMinutes(today),goalBar=document.getElementById('dailyGoalBar'),goalLabel=document.getElementById('dailyGoalLabel'),goalInput=document.getElementById('dailyGoalInput');if(goalInput)goalInput.value=goal;if(goalBar)goalBar.style.width=Math.min(100,Math.round(todayMins/goal*100))+'%';if(goalLabel)goalLabel.textContent=`${todayMins} / ${goal} min · ${Math.min(100,Math.round(todayMins/goal*100))}%`;const todayEl=document.getElementById('todayStudyTotal');if(todayEl)todayEl.textContent=todayMins;let week=0,days=0,streak=0,chart='';const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const val=getStudyMinutes(localDateKey(d));week+=val;if(val>0)days++;const h=Math.max(3,Math.min(100,Math.round(val/Math.max(60,goal)*100)));chart+=`<div class="week-day" title="${names[d.getDay()]}: ${val} minutes"><i style="height:${h}%"></i><small>${names[d.getDay()]}</small></div>`}for(let i=0;i<365;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);if(getStudyMinutes(localDateKey(d))>0)streak++;else break}const weekEl=document.getElementById('weekStudyTotal'),streakEl=document.getElementById('studyStreak'),bars=document.getElementById('weeklyStudyBars');if(weekEl)weekEl.textContent=week;if(streakEl)streakEl.textContent=streak;if(bars)bars.innerHTML=chart;const recent=document.getElementById('recentStudyItems');if(recent){const entries=Object.entries(readLearningProgress()).filter(([,v])=>v&&v.done).sort((a,b)=>String(b[1].updatedAt||'').localeCompare(String(a[1].updatedAt||''))).slice(0,5);recent.innerHTML=entries.length?entries.map(([k,v])=>{const [sub,mod,ix]=k.split('::');return `<li>${escapeHtml(sub||'')} · ${escapeHtml(mod||'')} #${Number(ix)+1} <span class="small">${v.updatedAt?new Date(v.updatedAt).toLocaleDateString():''}</span></li>`}).join(''):'<li class="student-empty">තවම පාඩමක් සම්පූර්ණ කර නැත.</li>'}}
+function renderStudentDashboardBindings(){const add=document.getElementById('addStudyMinutes'),save=document.getElementById('saveDailyGoal');if(add)add.onclick=addStudyMinutes;if(save)save.onclick=saveStudyGoal;renderStudentDashboard()}
+
+// Phase 06 local-only admin helpers. These do not replace backend authorization.
+const ADMIN_NOTICE_KEY='alTechAdminAnnouncementsV1';
+function readAdminAnnouncements(){try{const v=JSON.parse(localStorage.getItem(ADMIN_NOTICE_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function publishAdminAnnouncement(){const title=document.getElementById('adminNoticeTitle'),body=document.getElementById('adminNoticeBody');if(!title||!body)return;const t=title.value.trim(),b=body.value.trim();if(!t||!b){alert('මාතෘකාව සහ පණිවිඩය දෙකම ඇතුළත් කරන්න.');return}const items=readAdminAnnouncements();items.unshift({title:t,body:b,createdAt:new Date().toLocaleString()});try{localStorage.setItem(ADMIN_NOTICE_KEY,JSON.stringify(items.slice(0,20)));render()}catch(e){alert('මෙම browser එකේ නිවේදනය සුරැකීමට නොහැකි වුණා.')}}
+function removeAdminAnnouncement(index){const items=readAdminAnnouncements();if(!Number.isInteger(index)||index<0||index>=items.length)return;items.splice(index,1);localStorage.setItem(ADMIN_NOTICE_KEY,JSON.stringify(items));render()}
+function exportAdminLocalData(){const payload={exportedAt:new Date().toISOString(),learningProgress:readLearningProgress(),studyTime:readStudyTime(),studyGoal:localStorage.getItem(STUDY_GOAL_KEY)||'90',announcements:readAdminAnnouncements()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tech-master-ai-local-admin-export.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+
+function render(){let html='';if(currentPage==='dashboard'){html=`<section class="exam-command" aria-label="A/L countdown and study tracker"><div class="exam-head"><div><div class="exam-kicker">✦ A/L TECH · ${selectedYear} BATCH</div><h2>YOUR EXAM COUNTDOWN</h2><p>අද සිට ඔබේ A/L ඉලක්කය දක්වා සැලසුම් සහගත ගමනක්.</p></div><div class="exam-orbit"><span>${selectedYear}</span><i></i><b></b></div></div><div class="exam-metrics"><div class="exam-metric exam-time"><small>අගෝස්තු ${selectedYear} ආරම්භයට ඉතිරි කාලය</small><div class="time-values"><strong id="examMonths">—</strong><em>මාස</em><strong id="examDays">—</strong><em>දින</em></div><span class="exam-footnote">ගණනය සඳහා අගෝස්තු 1 ආරම්භක දිනය ලෙස සලකා ඇත.</span></div><div class="exam-metric"><small>📚 අධ්‍යයන පාඩම්</small><strong class="metric-number" id="lessonTotal">55+</strong><span>ආරම්භක ඇස්තමේන්තුව</span></div><div class="exam-metric"><small>✓ සම්පූර්ණ කළ පාඩම්</small><strong class="metric-number" id="lessonDone">0</strong><span>ඔබේ ප්‍රගතිය</span></div><div class="exam-metric"><small>◷ ඉතිරි පාඩම්</small><strong class="metric-number" id="lessonLeft">55+</strong><span>ඉගෙනීමට ඉතිරිව ඇත</span></div></div><div class="exam-progress"><div><b>STUDY PROGRESS</b><span id="studyPercent">0%</span></div><div class="exam-track"><i id="studyBar"></i></div><small>පාඩම් ලැයිස්තුව සහ සම්පූර්ණ කළ තත්ත්වය සම්බන්ධ කළ විට මෙය ස්වයංක්‍රීයව ගණනය වේ.</small></div></section><div class="section-head subject-section-head"><div><h2>ඔබගේ විෂයයන්</h2><p>${selectedYear} A/L · Technology Stream</p></div><button class="btn secondary" onclick="document.getElementById('yearModal').classList.remove('hidden')">Change Year</button></div><div class="grid subject-showcase">${subjects.map(cardSubject).join('')}</div><section class="hero welcome-hero"><div class="welcome-orbit" aria-hidden="true"><span>✦</span><i></i><b></b></div><div class="welcome-copy"><div class="eyebrow">✦ YOUR PERSONAL A/L TECHNOLOGY HUB</div><h1><span class="welcome-greet">ආයුබෝවන්</span>, ${escapeHtml(username)} <span class="welcome-wave">👋</span></h1><p>ඔබගේ A/L ඉලක්කය කරා අදත් එක් පියවරක් ඉදිරියට යමු. ඔබේ පාඩම්, සටහන්, විභාග පුහුණුව සහ AI සහාය — සියල්ල එකම තැනකින්.</p><div class="welcome-actions"><button class="btn" onclick="setPage('subjects')">Start Learning <span>↗</span></button><button class="btn secondary" onclick="setPage('tutor')">Ask AI Tutor <span>✧</span></button></div></div><div class="welcome-side-label">LEARN · BUILD · ACHIEVE</div></section><section class="student-command" id="studentCommandCenter" aria-label="Student daily dashboard">
+<div class="student-dash-head"><div><div class="exam-kicker">✦ STUDENT COMMAND CENTER</div><h2>YOUR DAILY LEARNING</h2><p>දිනපතා අධ්‍යයන කාලය, ඉලක්ක සහ සතියේ ක්‍රියාකාරකම් මෙතැනින් කළමනාකරණය කරන්න.</p></div><span class="exam-kicker">PERSONAL DASHBOARD</span></div>
+<div class="student-dash-grid">
+ <div class="student-panel"><h3>◷ අද අධ්‍යයන කාලය</h3><div class="study-entry"><label class="small" for="studyMinutesInput">අද ඉගෙනගත් මිනිත්තු</label><input id="studyMinutesInput" type="number" min="1" max="1440" step="5" placeholder="60"><button type="button" id="addStudyMinutes">ADD TIME +</button></div><div class="student-statline"><span>අද <b id="todayStudyTotal">0</b> min</span><span>දින 7 <b id="weekStudyTotal">0</b> min</span><span>අඛණ්ඩ දින <b id="studyStreak">0</b></span></div></div>
+ <div class="student-panel"><h3>◎ දෛනික ඉලක්කය</h3><div class="goal-entry"><label class="small" for="dailyGoalInput">ඉලක්කය (මිනිත්තු)</label><input id="dailyGoalInput" type="number" min="10" max="1440" step="5"><button type="button" id="saveDailyGoal">SAVE GOAL</button></div><div class="goal-track"><i id="dailyGoalBar"></i></div><div class="small" id="dailyGoalLabel">0 / 90 min</div></div>
+ <div class="student-panel"><h3>▥ සතියේ අධ්‍යයන වාර්තාව</h3><div class="week-bars" id="weeklyStudyBars" aria-label="Weekly study minutes"></div></div>
+ <div class="student-panel"><h3>✓ මෑතකදී සම්පූර්ණ කළ පාඩම්</h3><ul class="recent-study" id="recentStudyItems"><li class="student-empty">තවම පාඩමක් සම්පූර්ණ කර නැත.</li></ul></div>
+</div><div class="student-dash-note">ඔබගේ අධ්‍යයන කාලය සහ ඉලක්ක මෙම browser එකේ පමණක් සුරැකේ. සැබෑ ගිණුම් sync කිරීම Phase 07 Backend deployment එකේදී සම්බන්ධ කළ හැක.</div>
+</section><section class="auto-motion-hub" aria-label="Automobile animation and video gallery">
+ <div class="auto-motion-head"><div><span class="auto-kicker">✦ MOTION · MACHINES · TECHNOLOGY</span><h2>AUTOMOBILE WORLD</h2><p>වාහන තාක්ෂණය, එන්ජින් සහ අලුත් මෝටර් රථ නිර්මාණ ගැන දෘශ්‍යමය ගවේෂණයක්.</p></div><span class="auto-head-icon" aria-hidden="true">🚘</span></div>
+ <div class="auto-feature">
+  <div class="auto-feature-copy"><span class="auto-live"><i></i> ANIMATED SHOWCASE</span><h3>ENGINEERING IN MOTION</h3><p>මෝටර් රථයක චලනය සහ යාන්ත්‍රික සැලසුම නිරූපණය කරන සජීවී CSS animation එකක්.</p><div class="auto-feature-tags"><span>DESIGN</span><span>MECHANICS</span><span>INNOVATION</span></div></div>
+  <div class="auto-car-stage" aria-label="Animated car illustration">
+   <div class="auto-skyline"><i></i><i></i><i></i><i></i><i></i></div><div class="auto-road"><b></b></div>
+   <svg class="auto-car-svg" viewBox="0 0 560 230" role="img" aria-label="Stylised sports car moving along a road">
+    <defs><linearGradient id="autoBody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".48" stop-color="#e8ad45"/><stop offset="1" stop-color="#8f4b19"/></linearGradient><linearGradient id="autoGlass" x1="0" x2="1"><stop stop-color="#c9f4ff"/><stop offset="1" stop-color="#345d78"/></linearGradient></defs>
+    <path d="M75 145 L102 117 Q125 108 169 103 L220 61 Q241 43 277 43 L354 48 Q382 52 407 83 L457 103 Q479 112 487 137 L493 157 L469 169 L90 169 L63 159Z" fill="url(#autoBody)" stroke="#ffe9a3" stroke-width="4"/>
+    <path d="M192 101 L235 64 Q249 53 278 54 L347 58 Q367 61 387 100Z" fill="url(#autoGlass)" stroke="#fff0bf" stroke-width="3"/>
+    <path d="M270 56 L269 101 M353 59 L378 101" stroke="#fff1c4" stroke-width="3" opacity=".8"/><path d="M88 137 L133 132 M431 126 L478 137" stroke="#fff3ca" stroke-width="5" stroke-linecap="round"/>
+    <path d="M68 151 L103 151 M465 151 L493 151" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M114 171 H439" stroke="#51301b" stroke-width="6"/>
+    <g class="auto-wheel"><circle cx="166" cy="164" r="34" fill="#10151e" stroke="#f5d78d" stroke-width="6"/><circle cx="166" cy="164" r="18" fill="#83909b"/><path d="M166 148 V180 M150 164 H182 M155 153 L177 175 M177 153 L155 175" stroke="#202a35" stroke-width="5"/></g>
+    <g class="auto-wheel"><circle cx="405" cy="164" r="34" fill="#10151e" stroke="#f5d78d" stroke-width="6"/><circle cx="405" cy="164" r="18" fill="#83909b"/><path d="M405 148 V180 M389 164 H421 M394 153 L416 175 M416 153 L394 175" stroke="#202a35" stroke-width="5"/></g>
+   </svg><div class="auto-light-trail"></div>
+  </div>
+ </div>
+ <div class="auto-video-grid">
+  <a class="auto-video-card auto-engine" href="https://www.youtube.com/results?search_query=4+stroke+engine+working+animation" target="_blank" rel="noopener noreferrer"><span class="auto-video-art"><b>⚙</b><i>ENGINE ANIMATION</i></span><span class="auto-video-meta"><b>How an Engine Works</b><small>4-stroke engine · 3D animations</small><em>WATCH VIDEOS ↗</em></span></a>
+  <a class="auto-video-card auto-electric" href="https://www.youtube.com/results?search_query=electric+vehicle+how+it+works+animation" target="_blank" rel="noopener noreferrer"><span class="auto-video-art"><b>ϟ</b><i>ELECTRIC MOBILITY</i></span><span class="auto-video-meta"><b>Electric Vehicle Technology</b><small>EV systems · Animated explainers</small><em>WATCH VIDEOS ↗</em></span></a>
+  <a class="auto-video-card auto-design" href="https://www.youtube.com/results?search_query=car+design+and+automotive+engineering+animation" target="_blank" rel="noopener noreferrer"><span class="auto-video-art"><b>🚘</b><i>AUTOMOTIVE DESIGN</i></span><span class="auto-video-meta"><b>Automotive Design &amp; Motion</b><small>Vehicle design · Engineering visuals</small><em>WATCH VIDEOS ↗</em></span></a>
+ </div>
+ <div class="auto-gallery-note">වීඩියෝ කාඩ්පතක් තෝරන විට අදාළ YouTube වීඩියෝ සෙවුම් ප්‍රතිඵල විවෘත වේ.</div>
+</section><section class="ai-platform-hub" aria-label="External AI learning platforms"><div class="ai-hub-heading"><div><span class="ai-hub-kicker">✦ CONNECTED LEARNING TOOLS</span><h2>AI PLATFORM HUB</h2><p>තවත් AI සහායකයන් සමඟ ඉගෙනීම පුළුල් කරගන්න.</p></div><span class="ai-hub-spark" aria-hidden="true">✧</span></div><div class="ai-finder" role="search" aria-label="Search AI platforms"><div class="ai-finder-inner"><span class="ai-finder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span><input class="ai-finder-input" id="aiPlatformSearch" type="search" placeholder="AI නමක් සොයන්න... (ChatGPT, Gemini, Claude)" autocomplete="off" aria-label="Search AI platform names"><span class="ai-finder-count" id="aiFinderCount" aria-live="polite">05 TOOLS</span><span class="ai-finder-label">AI FINDER</span></div></div><div class="ai-platform-grid"><a class="ai-platform-card ai-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ai-platform-icon" aria-hidden="true">◎</span><span class="ai-platform-name">ChatGPT</span><span class="ai-platform-desc">ප්‍රශ්න අසන්න · සංකල්ප ඉගෙනගන්න</span><span class="ai-platform-open">Open platform ↗</span></a><a class="ai-platform-card ai-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="ai-platform-icon" aria-hidden="true">✦</span><span class="ai-platform-name">Gemini</span><span class="ai-platform-desc">අදහස් සහ පාඩම් ගවේෂණය</span><span class="ai-platform-open">Open platform ↗</span></a><a class="ai-platform-card ai-copilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="ai-platform-icon" aria-hidden="true">◈</span><span class="ai-platform-name">Copilot</span><span class="ai-platform-desc">අධ්‍යයන සහාය සහ පැහැදිලි කිරීම්</span><span class="ai-platform-open">Open platform ↗</span></a><a class="ai-platform-card ai-claude" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-platform-icon" aria-hidden="true">✳</span><span class="ai-platform-name">Claude</span><span class="ai-platform-desc">දිගු පාඩම් සහ ලේඛන සමඟ වැඩ</span><span class="ai-platform-open">Open platform ↗</span></a><a class="ai-platform-card ai-perplexity" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"><span class="ai-platform-icon" aria-hidden="true">⌕</span><span class="ai-platform-name">Perplexity</span><span class="ai-platform-desc">මූලාශ්‍ර සහිත තොරතුරු සෙවීම</span><span class="ai-platform-open">Open platform ↗</span></a></div><div class="ai-finder-empty" id="aiFinderEmpty">ගැළපෙන AI මෙවලමක් හමු වුණේ නැහැ. වෙනත් නමක් සොයන්න.</div><div class="ai-hub-note">මෙම සබැඳි නිල බාහිර AI සේවා විවෘත කරයි. ඒවා A/L TECH තුළට සෘජුව සම්බන්ධ කර නැත.</div></section><section class="teacher-channel-hub" aria-label="Teacher YouTube channels"><div class="teacher-hub-head"><div><span class="teacher-hub-kicker">✦ LEARN FROM YOUR TEACHERS</span><h2>TEACHER CHANNELS</h2><p>ඔබගේ විෂය ගුරුවරුන්ගේ YouTube පාඩම් වෙත ඉක්මනින් පිවිසෙන්න.</p></div><span aria-hidden="true" style="font-size:30px;color:#ff7777">▶</span></div><div class="teacher-channel-grid"><a class="teacher-channel-card" href="https://youtube.com/@the_sft_class?si=G_RpqCf_KBh7Qmy0" target="_blank" rel="noopener noreferrer"><span class="teacher-yt-icon" aria-hidden="true">▶</span><span class="teacher-channel-info"><b>SFT · The SFT Class</b><small>Science for Technology</small><span class="teacher-channel-action">VISIT YOUTUBE CHANNEL ↗</span></span></a><a class="teacher-channel-card" href="https://youtube.com/@etwithtp?si=xXQcCPdQD9PaxNkE" target="_blank" rel="noopener noreferrer"><span class="teacher-yt-icon" aria-hidden="true">▶</span><span class="teacher-channel-info"><b>ET · ET with TP</b><small>Engineering Technology</small><span class="teacher-channel-action">VISIT YOUTUBE CHANNEL ↗</span></span></a><a class="teacher-channel-card" href="https://youtube.com/@sajithlakshitha-rx4fq?si=0Bzikl9v7sbvE7FE" target="_blank" rel="noopener noreferrer"><span class="teacher-yt-icon" aria-hidden="true">▶</span><span class="teacher-channel-info"><b>ICT · Sajith Lakshitha</b><small>Information &amp; Communication Technology</small><span class="teacher-channel-action">VISIT YOUTUBE CHANNEL ↗</span></span></a></div><div class="teacher-channel-note">ගුරුවරුන්ගේ YouTube නාලිකා වෙත පිවිසීමට අදාළ Card එක තෝරන්න.</div></section>`}
+else if(currentPage==='subjects'){html=`<div class="page"><div class="tag">YOUR STUDY SPACE</div><h1>My Subjects</h1><p class="page-intro">ඔබගේ A/L Technology විෂයයන් තුනෙන් එකක් තෝරන්න.</p><div class="grid">${subjects.map(cardSubject).join('')}</div></div>`}
+else if(currentPage==='subjectDetail'){let s=subjects.find(x=>x.id===selectedSubject),st=getLearningStats(s.id);html=`<div class="page"><button class="pill" onclick="setPage('subjects')">← All subjects</button><div class="hero" style="margin-top:18px"><div class="eyebrow">${selectedYear} A/L · TECHNOLOGY STREAM</div><h1>${s.icon} ${s.id}</h1><p>${s.name} — ${s.desc}</p><div class="notice">ඔබගේ පාඩම් ප්‍රගතිය: ${st.done}/${st.total} · ${st.pct}%</div><div class="exam-track"><i style="display:block;width:${st.pct}%;height:100%"></i></div></div><div class="section-head"><div><h2>Learning resources</h2><p>පාඩම් සහ පුහුණු අංශ තෝරන්න.</p></div></div><div class="tiles">${modules.map((m,i)=>`<div class="card tile"><div class="subject-icon" style="--accent:${s.color}">${['▤','✎','≡','▧','▦','?','∑','◷'][i]}</div><div><h3>${m}</h3><p>${s.id} සඳහා ${m.toLowerCase()} — ආරම්භක පාඩම් අන්තර්ගතය සහ පුහුණු සම්පත් විවෘත කරන්න.</p><button class="pill" onclick="openModule('${m}')">Explore →</button></div></div>`).join('')}</div></div>`}
+else if(currentPage==='lessons'||currentPage==='papers'){let title=currentPage==='lessons'?'Lessons & Notes':'Past & Model Papers';html=`<div class="page"><div class="tag">LEARNING LIBRARY</div><h1>${title}</h1><p class="page-intro">විෂයය තෝරා අදාළ සම්පත් වර්ගය වෙත යන්න.</p><div class="grid">${subjects.map(cardSubject).join('')}</div><div class="notice">සටහන: මෙය sample structure එකකි. නිල syllabus, සත්‍යාපිත past papers සහ පිළිතුරු පසුව වෙනම අන්තර්ගත ලෙස එක් කළ යුතුය.</div></div>`}
+else if(currentPage==='tutor'||currentPage==='solver'){let solver=currentPage==='solver';html=`<div class="page"><div class="tag">POWERED LEARNING ASSISTANT</div><h1>${solver?'∑ AI Problem Solver':'✧ AI Tutor'}</h1><p class="page-intro">${solver?'ගණනයක් හෝ ප්‍රශ්නයක් ඇතුළත් කර පියවරෙන් පියවර විසඳුම ඉල්ලන්න.':'SFT, ET හෝ ICT ගැන සිංහලෙන් ප්‍රශ්න අසන්න.'}</p><div class="card ai-chat-card"><div class="listrow"><b>Learning context</b><select class="field" style="width:auto;margin:0" id="chatSubject"><option>SFT</option><option>ET</option><option>ICT</option></select><button class="pill" id="clearAIChat" type="button" title="Clear this subject conversation">Clear chat</button></div><div class="chatbox" id="chatbox" role="log" aria-live="polite" aria-label="AI conversation"><div class="bubble bot">ආයුබෝවන්! මම TECH MASTER AI ${solver?'Problem Solver':'Tutor'} සහායකයා. ඔබගේ ප්‍රශ්නය සිංහලෙන් හෝ English වලින් ලියන්න. පිළිතුරු ලබාදීමට AI සේවා සම්බන්ධිත server එක අවශ්‍යයි.</div></div><div class="chatinput"><input class="field" id="chatText" maxlength="4000" autocomplete="off" placeholder="ඔබගේ ප්‍රශ්නය මෙතැන ලියන්න..." aria-label="ඔබගේ ප්‍රශ්නය"><button class="btn" id="sendChat" type="button">Send ↗</button></div><div class="ai-chat-status" id="aiChatStatus" role="status" aria-live="polite">AI CONNECTION: READY FOR SERVER SETUP</div><div class="notice">ආරක්ෂාව: AI API key එක browser එකට ඇතුළත් කරන්නේ නැහැ. පිළිතුරු ලබාගැනීම සඳහා deploy කළ server-side <code>/api/ai/chat</code> endpoint එක අවශ්‍යයි.</div></div></div>`}
+else if(currentPage==='exam'){html=`<div class="page"><div class="tag">EXAMINATION CENTER</div><h1>Exam Simulator</h1><p class="page-intro">විභාග පුහුණුව සඳහා සැලසුම් කළ අංශ.</p><div class="tiles">${['Past Paper Practice','Model Examination','Chapter-wise Quiz','Timed Mock Exam','Answer Review','Performance Analysis'].map((x,i)=>`<div class="card tile"><div class="subject-icon">${['▧','▦','?','◷','✓','◫'][i]}</div><div><h3>${x}</h3><p>ප්‍රශ්න, කාල සීමා සහ පිළිතුරු සමාලෝචනය සඳහා.</p><button class="pill" onclick="alert('මෙම අංගය prototype එකේ ඉදිරි අදියරේදී සක්‍රිය කරනු ඇත.')">Open →</button></div></div>`).join('')}</div></div>`}
+else if(currentPage==='research'){html=`<div class="page"><div class="tag">KNOWLEDGE DISCOVERY</div><h1>AI Research Center</h1><p class="page-intro">විෂය දැනුම සොයන්න, ලේඛන විශ්ලේෂණය කරන්න සහ මූලාශ්‍ර පරීක්ෂා කරන්න.</p><div class="card"><input class="field" placeholder="Research topic / question..."><div class="modal-actions"><button class="btn" onclick="alert('Live research requires a connected search/API backend.')">Start Research ↗</button><button class="btn secondary" onclick="alert('PDF upload will be enabled in the full build.')">Upload PDF</button></div><div class="notice">Research results should include source links and publication details. Live web research is not connected in this visual sample.</div></div></div>`}
+else if(currentPage==='progress'){const stats=subjects.map(x=>({subject:x,stats:getLearningStats(x.id)}));const allDone=stats.reduce((n,x)=>n+x.stats.done,0),allTotal=stats.reduce((n,x)=>n+x.stats.total,0),allPct=allTotal?Math.round(allDone/allTotal*100):0;html=`<div class="page"><div class="tag">STUDENT INTELLIGENCE</div><h1>My Progress</h1><p class="page-intro">ඔබ සම්පූර්ණ කළ පාඩම් මෙහි ස්වයංක්‍රීයව සටහන් වේ. දත්ත මෙම browser එකේ පමණක් සුරැකේ.</p><div class="stats"><div class="card stat"><label>Lessons completed</label><strong>${allDone}</strong><span class="small">සම්පූර්ණ කළ අන්තර්ගත</span></div><div class="card stat"><label>Available learning items</label><strong>${allTotal}</strong><span class="small">දැනට ඇතුළත් අයිතම</span></div><div class="card stat"><label>Overall progress</label><strong>${allPct}%</strong><span class="small">දැනට ඇති අන්තර්ගතයට සාපේක්ෂව</span></div><div class="card stat"><label>Remaining items</label><strong>${Math.max(0,allTotal-allDone)}</strong><span class="small">සම්පූර්ණ කිරීමට ඉතිරි</span></div></div><div class="tiles" style="margin-top:16px">${stats.map(x=>`<div class="card tile"><div><h3>${x.subject.id} · ${x.subject.name}</h3><p>${x.stats.done}/${x.stats.total} completed · ${x.stats.pct}%</p><div class="exam-track"><i style="display:block;width:${x.stats.pct}%;height:100%"></i></div><button class="pill" onclick="openSubject('${x.subject.id}')">Continue learning →</button></div></div>`).join('')}</div><div class="notice">මෙම ප්‍රගතිය local browser storage භාවිතා කරයි. වෙනත් උපාංග සමඟ sync කිරීම සඳහා Phase 07 දී backend database එක සම්බන්ධ කළ යුතුය.</div></div>`}
+else if(currentPage==='admin'){
+const learning=readLearningProgress(),doneCount=Object.values(learning).filter(x=>x&&x.done).length;
+const study=readStudyTime(),studyDays=Object.values(study).filter(x=>Number(x)>0).length;
+const notices=readAdminAnnouncements();
+html=`<div class="page admin-page"><section class="admin-hero"><div class="admin-kicker">✦ TECH MASTER AI · CONTROL CENTER</div><h1>ADMIN PANEL</h1><p class="page-intro">අධ්‍යාපනික පද්ධතියේ අන්තර්ගත, නිවේදන සහ දේශීය පරීක්ෂණ තොරතුරු කළමනාකරණය.</p><span class="pill">LOCAL DEVELOPMENT CONSOLE</span></section>
+<div class="admin-grid"><div class="admin-stat"><small>LEARNING SUBJECTS</small><strong>03</strong></div><div class="admin-stat"><small>COMPLETED ITEMS</small><strong>${doneCount}</strong></div><div class="admin-stat"><small>STUDY DAYS RECORDED</small><strong>${studyDays}</strong></div><div class="admin-stat"><small>LOCAL ANNOUNCEMENTS</small><strong>${notices.length}</strong></div></div>
+<section class="admin-section"><h2>⚙ Content &amp; System Management</h2><p>පවතින ඉගෙනුම් පද්ධතියට අදාළ කළමනාකරණ පහසුකම්.</p><div class="admin-tools"><div class="admin-tool"><b>📚 Learning Content</b><p>SFT, ET සහ ICT පාඩම් / PDF අන්තර්ගත එක් කිරීමේ ව්‍යුහය.</p><button class="pill" type="button" onclick="setPage('lessons')">Open Learning Library →</button></div><div class="admin-tool"><b>📝 Exam Resources</b><p>Past papers සහ model papers අංශය පරීක්ෂා කරන්න.</p><button class="pill" type="button" onclick="setPage('papers')">Open Papers →</button></div><div class="admin-tool"><b>📊 Student Progress</b><p>මෙම browser එකේ සුරැකි learning progress බලන්න.</p><button class="pill" type="button" onclick="setPage('progress')">View Progress →</button></div><div class="admin-tool"><b>🤖 AI Services</b><p>AI Tutor සහ Problem Solver සම්බන්ධතා පරීක්ෂා කරන්න.</p><button class="pill" type="button" onclick="setPage('tutor')">Open AI Tutor →</button></div></div></section>
+<section class="admin-section"><h2>📢 Announcement Manager</h2><p>මෙම browser එකට පමණක් පෙනෙන තාවකාලික නිවේදනයක් සකසන්න.</p><label class="small" for="adminNoticeTitle">Notice title</label><input class="field" id="adminNoticeTitle" maxlength="80" placeholder="නිවේදනයේ මාතෘකාව"><label class="small" for="adminNoticeBody">Message</label><textarea class="field" id="adminNoticeBody" maxlength="500" rows="3" placeholder="නිවේදන පණිවිඩය"></textarea><button class="btn" id="publishAdminNotice" type="button">PUBLISH NOTICE ↗</button><div id="adminNoticeList">${notices.length?notices.map((n,i)=>`<div class="admin-announcement"><b>${escapeHtml(n.title)}</b><div>${escapeHtml(n.body)}</div><small>${escapeHtml(n.createdAt||'')} · Local preview</small> <button class="pill" type="button" onclick="removeAdminAnnouncement(${i})">Remove</button></div>`).join(''):'<p class="small">තවම නිවේදන නැත.</p>'}</div></section>
+<section class="admin-section"><h2>⬇ Data Export</h2><p>මෙම browser එකේ ඇති අධ්‍යයන ප්‍රගතිය සහ කාල සටහන් JSON ගොනුවක් ලෙස බාගත කරගන්න.</p><button class="btn secondary" id="exportAdminData" type="button">EXPORT LOCAL DATA ↓</button></section>
+<div class="admin-warning">ආරක්ෂක සටහන: මෙය Frontend Admin Prototype එකකි. සැබෑ Admin Login, භූමිකා අවසර (RBAC), සියලු සිසුන්ගේ දත්ත, server-side content upload සහ audit logs සඳහා Phase 07 Backend එක අවශ්‍යයි. මෙහි කිසිදු සැබෑ ගිණුමක් හෝ server දත්ත වෙනස් නොවේ.</div></div>`;
+}
+else{html=`<div class="page"><div class="tag">PREFERENCES</div><h1>Settings</h1><p class="page-intro">ඔබගේ interface එක සකස් කරගන්න.</p><div class="card"><div class="listrow"><div><b>Appearance</b><div class="small">Dark / Light theme</div></div><button class="btn secondary" onclick="toggleTheme()">Toggle theme</button></div><div class="listrow"><div><b>A/L Year</b><div class="small">Current selection: ${selectedYear}</div></div><button class="pill" onclick="document.getElementById('yearModal').classList.remove('hidden')">Change</button></div><div class="listrow"><div><b>Account</b><div class="small">${username}</div></div><button class="pill" onclick="showAuth()">Sign in / Register</button></div></div></div>`}
+content.innerHTML=html;if(currentPage==='admin'){const pub=document.getElementById('publishAdminNotice'),exp=document.getElementById('exportAdminData');if(pub)pub.onclick=publishAdminAnnouncement;if(exp)exp.onclick=exportAdminLocalData;}if(currentPage==='dashboard'){updateExamTracker();renderStudentDashboardBindings();}const aiSearch=document.getElementById('aiPlatformSearch');if(aiSearch){const cards=[...document.querySelectorAll('.ai-platform-card')],count=document.getElementById('aiFinderCount'),empty=document.getElementById('aiFinderEmpty');const filterAI=()=>{const q=aiSearch.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.classList.toggle('ai-filter-hidden',!match);if(match)shown++});count.textContent=String(shown).padStart(2,'0')+' TOOLS';empty.style.display=shown?'none':'block'};aiSearch.addEventListener('input',filterAI)}let send=document.getElementById('sendChat');if(send)send.onclick=sendMessage;let inp=document.getElementById('chatText');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});if(currentPage==='tutor'||currentPage==='solver'){restoreAIConversation();const subjectSelect=document.getElementById('chatSubject');if(subjectSelect)subjectSelect.addEventListener('change',restoreAIConversation);const clear=document.getElementById('clearAIChat');if(clear)clear.onclick=clearAIConversation}}
+
+function openSubjectAnimated(event,id){const card=event.currentTarget;if(card){card.classList.add('subject-card-opening');window.setTimeout(()=>openSubject(id),260)}else openSubject(id)}
+function openSubject(id){selectedSubject=id;setPage('subjectDetail')}
+const learningLibrary = {
+ ICT: {
+  "Complete Theory Lessons": [
+   ["මෙහෙයුම් පද්ධති (Operating Systems)", "OS යනු පරිගණකයේ දෘඩාංග සම්පත් කළමනාකරණය කර පරිශීලකයාට සහ යෙදුම් මෘදුකාංගවලට සේවා සපයන පද්ධති මෘදුකාංගයකි.", ["ක්‍රියාවලි කළමනාකරණය (Process Management)","මතක කළමනාකරණය (Memory Management)","ගොනු කළමනාකරණය (File Management)","උපාංග කළමනාකරණය (Device Management)","පරිශීලක අතුරුමුහුණත (User Interface)"], "උදාහරණ: Windows, Linux, macOS, Android."],
+   ["පරිගණක ජාලකරණය", "පරිගණක සහ අනෙකුත් උපාංග අතර දත්ත හුවමාරු කර සම්පත් බෙදාගැනීමට සම්බන්ධ කරන පද්ධතිය ජාලයකි.", ["LAN — සීමිත භූගෝලීය ප්‍රදේශයක්","MAN — නගරයක් හෝ විශාල ප්‍රදේශයක්","WAN — විශාල භූගෝලීය ප්‍රදේශයක්","Router — ජාල අතර පැකට් යොමු කරයි","Switch — LAN එකක උපාංග සම්බන්ධ කරයි"], "DNS මඟින් domain name එකකට අදාළ IP ලිපිනය සොයාගැනීමට උපකාරී වේ."],
+   ["දත්ත සමුදා සහ ER ආකෘති", "දත්ත සමුදායක් යනු සංවිධානාත්මකව ගබඩා කළ දත්ත එකතුවකි. ER ආකෘතියෙන් Entity, Attribute සහ Relationship නිරූපණය කරයි.", ["Entity — හඳුනාගත හැකි වස්තුවක්/සංකල්පයක්","Attribute — Entity එකක ගුණාංගයක්","Relationship — Entities අතර සම්බන්ධතාව","Primary Key — වාර්තාවක් අනන්‍යව හඳුනාගනී","Foreign Key — වෙනත් වගුවක key එකකට යොමු වේ"], "උදාහරණයක්: STUDENT(StudentID, Name) සහ COURSE(CourseID, Title)."]
+  ],
+  "Master Notes": [["OS — Master Note", "මෙහෙයුම් පද්ධතිය පරිශීලකයා, යෙදුම් මෘදුකාංග සහ දෘඩාංග අතර මැදිහත්කරු ලෙස ක්‍රියා කරයි.", ["Booting — පරිගණකය ආරම්භ කර OS මතකයට පැටවීම","Multitasking — කාර්ය කිහිපයක් කළමනාකරණය","GUI — චිත්‍රක පරිශීලක අතුරුමුහුණත","CLI — විධාන රේඛා අතුරුමුහුණත"], "ප්‍රශ්නයකදී කාර්යය සහ උදාහරණය දෙකම පැහැදිලි කරන්න."]],
+  "Short Notes": [["OS කෙටි සටහන", "OS = පද්ධති මෘදුකාංගයකි.", ["Process — ක්‍රියාත්මක වන වැඩසටහන","RAM — ප්‍රධාන මතකය","File system — ගොනු සංවිධානය","Driver — උපාංගයක් පාලනය කිරීමට උපකාරී මෘදුකාංගය"], "කාර්යයන්: process, memory, file, device management."]],
+  "Chapter Questions": [["OS පුහුණු ප්‍රශ්න", "1. මෙහෙයුම් පද්ධතියක ප්‍රධාන කාර්යයන් හතරක් ලියන්න. 2. GUI සහ CLI අතර වෙනස්කම් දෙකක් දක්වන්න. 3. Device driver එකක කාර්යය පැහැදිලි කරන්න.", ["පිළිතුරු ලිවීමේදී අර්ථ දැක්වීම + කරුණු + උදාහරණ යොදාගන්න."], "මෙය මුල් පුහුණු ප්‍රශ්න කට්ටලයකි; නිල පසුගිය ප්‍රශ්න ලෙස නොසලකන්න."]],
+  "Worked Examples": [["ජාලකරණ උදාහරණය", "ආයතනයක පරිගණක 20ක් එකම ගොඩනැගිල්ලක සම්බන්ධ කර ඇත. මෙය සාමාන්‍යයෙන් LAN එකකි.", ["හේතුව: සීමිත භූගෝලීය ප්‍රදේශයක්","Switch එකක් භාවිතයෙන් උපාංග සම්බන්ධ කළ හැක."], "ප්‍රශ්නයේ ප්‍රදේශයේ විශාලත්වය හඳුනාගෙන ජාල වර්ගය තීරණය කරන්න."]],
+  "Revision Tests": [["ICT ඉක්මන් පරීක්ෂණය", "1. OS යනු කුමන මෘදුකාංග වර්ගයක්ද? 2. DNS හි කාර්යය කුමක්ද? 3. Primary Key එකක ලක්ෂණයක් ලියන්න.", ["පිළිතුරු ඔබගේ සටහන් සමඟ සසඳා බලන්න."], "මෙම අනුවාදයේ ස්වයංක්‍රීය ලකුණු කිරීම සක්‍රීය කර නැත."]]
+ },
+ SFT: {
+  "Complete Theory Lessons": [["භෞතික විද්‍යාව — මිනුම් සහ ඒකක", "භෞතික රාශියක් යනු මැනිය හැකි ගුණාංගයකි. එය සංඛ්‍යාත්මක අගයක් සහ ඒකකයක් සමඟ දක්වයි.", ["මූලික SI ඒකක: m, kg, s, A, K, mol, cd","දුර — දිග මැනීමේ රාශිය","වේගය = දුර / කාලය","ත්වරණය = වේගයේ වෙනස / කාලය"], "සෑම ගණනයකදීම ඒකක නිවැරදිව ලියන්න."]],
+  "Master Notes": [["SFT ගණනය කිරීමේ ක්‍රමය", "ගැටලුව කියවා දී ඇති දත්ත සහ සොයන රාශිය වෙන්කරගන්න.", ["දත්ත ලියන්න","අදාළ සූත්‍රය තෝරන්න","ඒකක එකම පද්ධතියකට පරිවර්තනය කරන්න","අගයන් ආදේශ කරන්න","ඒකකය සමඟ පිළිතුර ලියන්න"], "සූත්‍රය මතක තබාගැනීමට අමතරව එහි රාශිවල අර්ථය තේරුම් ගන්න."]],
+  "Short Notes": [["SI ඒකක කෙටි සටහන", "භෞතික රාශි මැනීමට සම්මත ඒකක භාවිතා කරයි.", ["දිග — metre (m)","ස්කන්ධය — kilogram (kg)","කාලය — second (s)","විදුලි ධාරාව — ampere (A)"], "ගණනයකට පෙර ඒකක පරීක්ෂා කරන්න."]],
+  "Chapter Questions": [["මිනුම් පුහුණු ප්‍රශ්න", "1. භෞතික රාශියක් යනු කුමක්ද? 2. වේගයේ SI ඒකකය ලියන්න. 3. 100 m දුරක් තත්පර 20කදී ගමන් කළ වේගය සොයන්න.", ["වේගය = දුර / කාලය = 100 / 20 = 5 m s⁻¹"], "මෙය මුල් පුහුණු ප්‍රශ්නයකි."]],
+  "Worked Examples": [["වේගය ගණනය කිරීම", "දුර 150 m සහ කාලය 30 s නම් වේගය සොයන්න.", ["v = s/t","v = 150/30","v = 5 m s⁻¹"], "අවසාන පිළිතුරට ඒකකය ඇතුළත් කරන්න."]],
+  "Revision Tests": [["SFT පුනරීක්ෂණය", "වේගය, දුර සහ කාලය අතර සම්බන්ධතාව ලියන්න. SI මූලික ඒකක තුනක් නම් කරන්න.", ["ඔබගේ පිළිතුරු සටහන් සමඟ පරීක්ෂා කරන්න."], "මෙය ආරම්භක පරීක්ෂණයකි."]]
+ },
+ ET: {
+  "Complete Theory Lessons": [["තාක්ෂණික චිත්‍ර — මූලික සංකල්ප", "තාක්ෂණික චිත්‍රයක් මඟින් වස්තුවක හැඩය, ප්‍රමාණ සහ නිර්මාණ විස්තර සම්මත රේඛා හා සංකේත භාවිතයෙන් නිරූපණය කරයි.", ["Visible line — පෙනෙන දාර","Hidden line — නොපෙනෙන දාර","Centre line — මධ්‍ය අක්ෂය","Dimension line — මිනුම් දැක්වීම","Scale — චිත්‍රයේ හා සැබෑ ප්‍රමාණයේ අනුපාතය"], "චිත්‍රයක් කියවීමේදී view එක, රේඛා වර්ගය සහ මාන අනුපිළිවෙළින් පරීක්ෂා කරන්න."]],
+  "Master Notes": [["ET චිත්‍ර කියවීමේ පියවර", "චිත්‍රයේ නිරූපණය තේරුම් ගැනීමට views සහ සංකේත ක්‍රමානුකූලව කියවන්න.", ["මාතෘකාව සහ scale බලන්න","Front, top, side views හඳුනාගන්න","Visible/hidden lines වෙන්කරගන්න","Dimensions කියවන්න","සියලු views එකිනෙකට ගැළපෙනවාද බලන්න"], "අනුමාන කිරීම වෙනුවට සම්මත සංකේත භාවිතා කරන්න."]],
+  "Short Notes": [["රේඛා වර්ග", "තාක්ෂණික චිත්‍රවල රේඛා වර්ග අනුව අර්ථය වෙනස් වේ.", ["Continuous thick — පෙනෙන දාර","Dashed thin — සැඟවුණු දාර","Chain thin — මධ්‍ය රේඛා"], "රේඛා වර්ගය හා භාවිතය යුගල වශයෙන් මතක තබාගන්න."]],
+  "Chapter Questions": [["චිත්‍ර කියවීමේ ප්‍රශ්න", "1. Hidden line එකක භාවිතය කුමක්ද? 2. Scale 1:2 යන්නෙන් අදහස් කරන්නේ කුමක්ද?", ["සැඟවුණු දාර නිරූපණය කරයි. 1:2 යනු චිත්‍රයේ ප්‍රමාණය සැබෑ ප්‍රමාණයෙන් අඩකි."], "මෙය මුල් පුහුණු ප්‍රශ්න වේ."]],
+  "Worked Examples": [["Scale උදාහරණය", "සැබෑ දිග 100 mm වන කොටසක් 1:2 scale එකෙන් ඇඳිය යුතු නම් චිත්‍රයේ දිග කීයද?", ["චිත්‍රයේ දිග = 100 × 1/2 = 50 mm"], "Scale අනුපාතය නිවැරදිව යොදන්න."]],
+  "Revision Tests": [["ET පුනරීක්ෂණය", "Visible line සහ Hidden line අතර වෙනස පැහැදිලි කරන්න.", ["පෙනෙන දාර හා සැඟවුණු දාර නිරූපණය කිරීමේ වෙනස සඳහන් කරන්න."], "මෙය ආරම්භක පරීක්ෂණයකි."]],
+ }
+};
+let etPdfIndexToOpen=-1;
+function chooseETPDF(index){
+ etPdfIndexToOpen=index;
+ const picker=document.getElementById('etPdfPicker');
+ if(!picker)return;
+ picker.value='';
+ picker.onchange=()=>{
+  const file=picker.files&&picker.files[0];
+  if(!file)return;
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('කරුණාකර PDF ගොනුවක් තෝරන්න.');return;}
+  const expected=['01_Introduction.pdf','02_Engineering_Drawing_Part_01.pdf','02_Engineering_Drawing_Part_02.pdf','03_Health_and_Safety.pdf','05_Motion_Transformation.pdf','08_Basic_Manufacturing_Technology.pdf','09_Units_and_Measuring_Instruments.pdf','10_Standards_and_Specifications.pdf','13_Fluid_Machines.pdf','15_Domestic_Water_Supply.pdf'][etPdfIndexToOpen];
+  if(file.name!==expected&&!confirm('ඔබ තෝරාගත්තේ '+file.name+' ය. එය විවෘත කරන්නද?'))return;
+  const url=URL.createObjectURL(file);
+  const tab=window.open(url,'_blank');
+  if(!tab){const a=document.createElement('a');a.href=url;a.download=file.name;a.click();}
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ };
+ picker.click();
+}
+function closeLibrary(){document.getElementById('libraryModal').classList.add('hidden')}
+function openModule(m){
+ const s=selectedSubject||'ICT';
+ let items=learningLibrary[s]?.[m]||[];
+ let body='';
+ if(s==='ET' && m==='Complete Theory Lessons'){
+  const etFiles=[
+   ['01','ඉංජිනේරු තාක්ෂණවේදය හැඳින්වීම','ET_PDF/01_Introduction.pdf'],
+   ['02','Engineering Drawings — Part 01','ET_PDF/02_Engineering_Drawing_Part_01.pdf'],
+   ['02','Engineering Drawings — Part 02','ET_PDF/02_Engineering_Drawing_Part_02.pdf'],
+   ['03','තාක්ෂණවේදය සඳහා සෞඛ්‍ය හා ආරක්ෂාව','ET_PDF/03_Health_and_Safety.pdf'],
+   ['05','චලිත පරිවර්තන','ET_PDF/05_Motion_Transformation.pdf'],
+   ['08','මූලික නිෂ්පාදන තාක්ෂණවේදය','ET_PDF/08_Basic_Manufacturing_Technology.pdf'],
+   ['09','ඒකක සහ මිනුම් උපකරණ','ET_PDF/09_Units_and_Measuring_Instruments.pdf'],
+   ['10','ඉංජිනේරු ප්‍රමිති හා පිරිවිතර','ET_PDF/10_Standards_and_Specifications.pdf'],
+   ['13','තරල යන්ත්‍ර','ET_PDF/13_Fluid_Machines.pdf'],
+   ['15','ගෘහස්ථ ජලසම්පාදනය','ET_PDF/15_Domestic_Water_Supply.pdf']
+  ];
+  body=`<div class="notice">Android Chrome හි local HTML ගොනුවකින් අසල්වැසි PDF වෙත සෘජු link විවෘත වීම සීමා විය හැක. එබැවින් පහත බොත්තමෙන් අදාළ PDF එක ET_PDF folder එකෙන් තෝරන්න. මුල් PDF අන්තර්ගතය වෙනස් කර නැත.</div><div class="tiles">${etFiles.map((f,i)=>`<div class="card tile"><div class="subject-icon">${f[0]}</div><div><h3>${f[1]}</h3><p>ET පාඩම් සම්පත · PDF</p><button class="pill" type="button" onclick="chooseETPDF(${i})">PDF තෝරා විවෘත කරන්න ↗</button></div></div>`).join('')}</div><input id="etPdfPicker" type="file" accept="application/pdf,.pdf" style="display:none"><div class="notice">PDF තේරීමේදී My Files තුළ TECH_MASTER_AI_ET_PACKAGE → ET_PDF වෙත ගොස් අදාළ ගොනුව තෝරන්න. PDF නොලැබුණු syllabus පාඩම් මෙහි සම්පූර්ණ කර ඇති බවක් අදහස් නොවේ.</div>`;
+ } else if(m==='Past Papers'||m==='Model Papers'){
+  body=`<div class="notice">මෙම build එකේ නිල past-paper PDF ගොනු තවම අමුණා නැත. නිල ප්‍රශ්න පත්‍රවල සත්‍යාපිත PDF එකතු කළ පසු ඒවා මෙහි ලැයිස්තුගත කළ හැකිය. පහත කොටසෙන් ඔබ සතුව ඇති PDF එක තෝරාගත හැක.</div>
+  <label class="small">PDF ගොනුව තෝරන්න</label><input class="field" type="file" accept="application/pdf" id="paperUpload">
+  <div class="small" id="uploadStatus">ගොනුව තෝරාගත් විට එහි නම පෙන්වනු ඇත. මෙම demo එකේ ගොනුව server එකකට upload නොවේ.</div>
+  <div class="card" style="margin-top:14px"><b>Paper practice checklist</b><p class="muted">කාලය සකස් කරන්න · ප්‍රශ්න පත්‍රය සම්පූර්ණ කරන්න · පිළිතුරු සටහන් කරන්න · වැරදි නැවත අධ්‍යයනය කරන්න.</p></div>`;
+ } else {
+  body=items.length?items.map((it,index)=>{const done=isLearningItemDone(s,m,index);return `<article class="card" style="margin:14px 0"><div class="eyebrow">${s} · ${m} · ${done?'✓ COMPLETED':'IN PROGRESS'}</div><h3>${it[0]}</h3><p>${it[1]}</p>${it[2].length?'<ul>'+it[2].map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}<div class="notice">${it[3]}</div><button class="pill" type="button" onclick="setLearningItemDone('${s}','${m}',${index},${!done})">${done?'Mark as not completed':'✓ Mark as completed'}</button></article>`}).join(''):`<div class="notice">මෙම අංශයට අන්තර්ගතය තවම එක් කර නැත.</div>`;
+ }
+ document.getElementById('libraryTitle').textContent=s+' · '+m;
+ document.getElementById('libraryBody').innerHTML=body;
+ document.getElementById('libraryModal').classList.remove('hidden');
+ const up=document.getElementById('paperUpload');
+ if(up)up.onchange=()=>{document.getElementById('uploadStatus').textContent=up.files[0]?`තෝරාගත් ගොනුව: ${up.files[0].name} — මෙය දැනට ඔබගේ browser එකේ පමණක් තෝරා ඇත.`:'ගොනුවක් තෝරා නැත.'};
+}
+
+const AI_CHAT_ENDPOINT=((window.TECH_MASTER_CONFIG&&window.TECH_MASTER_CONFIG.apiBaseUrl)||'').replace(/\/$/,'')+'/api/ai/chat';
+const aiConversation=[];
+let aiChatBusy=false;
+function aiHistoryKey(){const subject=document.getElementById('chatSubject')?.value||'SFT';const mode=currentPage==='solver'?'problem_solver':'tutor';return 'alTechAIHistory:'+mode+':'+subject;}
+function saveAIConversation(){try{localStorage.setItem(aiHistoryKey(),JSON.stringify(aiConversation.slice(-40)));}catch(e){console.warn('AI history could not be saved:',e);}}
+function restoreAIConversation(){
+ const box=document.getElementById('chatbox');if(!box)return;
+ aiConversation.splice(0,aiConversation.length);
+ try{const saved=JSON.parse(localStorage.getItem(aiHistoryKey())||'[]');if(Array.isArray(saved))saved.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-40).forEach(x=>aiConversation.push({role:x.role,content:x.content.slice(0,8000)}));}catch(e){localStorage.removeItem(aiHistoryKey());}
+ box.innerHTML='';appendChatBubble('bot','ආයුබෝවන්! TECH MASTER AI සහායකයා වෙත සාදරයෙන් පිළිගනිමු. ඔබගේ ප්‍රශ්නය සිංහලෙන් හෝ English වලින් ලියන්න.');
+ aiConversation.forEach(x=>appendChatBubble(x.role==='user'?'user':'bot',x.content));
+}
+function clearAIConversation(){if(aiChatBusy)return;aiConversation.splice(0,aiConversation.length);try{localStorage.removeItem(aiHistoryKey());}catch(e){}restoreAIConversation();const status=document.getElementById('aiChatStatus');if(status)status.textContent='CHAT HISTORY CLEARED';}
+function appendChatBubble(role,text){const box=document.getElementById('chatbox');if(!box)return;const bubble=document.createElement('div');bubble.className='bubble '+(role==='user'?'user':'bot');bubble.textContent=text;box.appendChild(bubble);box.scrollTop=box.scrollHeight;return bubble;}
+async function sendMessage(){
+ const input=document.getElementById('chatText'),box=document.getElementById('chatbox'),send=document.getElementById('sendChat'),status=document.getElementById('aiChatStatus');
+ if(!input||!box||aiChatBusy)return;const message=input.value.trim();if(!message)return;
+ if(message.length>4000){if(status)status.textContent='ප්‍රශ්නය අක්ෂර 4,000කට වඩා දිගු විය නොහැක.';return;}
+ const subject=document.getElementById('chatSubject')?.value||'SFT';const mode=currentPage==='solver'?'problem_solver':'tutor';
+ appendChatBubble('user',message);input.value='';aiChatBusy=true;if(send){send.disabled=true;send.textContent='Thinking…';}if(status)status.textContent='AI සේවාවට සම්බන්ධ වෙමින්…';
+ const pending=appendChatBubble('bot','පිළිතුර සකස් කරමින්…');
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
+ try{
+  const response=await fetch(AI_CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',signal:controller.signal,body:JSON.stringify({message,subject,mode,history:aiConversation.slice(-10)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||('AI සේවාවෙන් දෝෂයක් ලැබුණා ('+response.status+').'));
+  const answer=typeof data.answer==='string'?data.answer.trim():'';if(!answer)throw new Error('AI සේවාවෙන් හිස් පිළිතුරක් ලැබුණා.');
+  pending.textContent=answer;aiConversation.push({role:'user',content:message},{role:'assistant',content:answer});saveAIConversation();if(status)status.textContent='AI CONNECTION: CONNECTED';
+ }catch(error){
+  pending.textContent=error.name==='AbortError'?'ප්‍රතිචාරය ලබාගැනීමට වැඩි කාලයක් ගත වුණා. නැවත උත්සාහ කරන්න.':(error.message.includes('Failed to fetch')||error instanceof TypeError?'AI server එක තවම සම්බන්ධ කර නැහැ. Phase 07 deployment එකේදී /api/ai/chat endpoint එක සක්‍රිය කළ යුතුයි.':error.message);
+  if(status)status.textContent='AI CONNECTION: SERVER NOT CONNECTED';
+ }finally{clearTimeout(timeout);aiChatBusy=false;if(send){send.disabled=false;send.textContent='Send ↗';}input.focus();box.scrollTop=box.scrollHeight;}
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleTheme(){document.body.classList.toggle('light')}document.getElementById('themeBtn').onclick=toggleTheme;document.getElementById('modalTheme').onclick=toggleTheme;document.getElementById('hamb').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));document.getElementById('sideYear').textContent=selectedYear+' A/L';
+document.getElementById('accountBtn').onclick=()=>{document.getElementById('modalUser').textContent=username;document.getElementById('accountModal').classList.remove('hidden')};document.getElementById('closeAccount').onclick=()=>document.getElementById('accountModal').classList.add('hidden');document.getElementById('logoutBtn').onclick=()=>{localStorage.removeItem('alTechSessionActive');localStorage.removeItem('alTechUser');localStorage.removeItem('alTechLastPage');sessionStorage.removeItem('alTechTabSession');sessionStorage.removeItem('alTechPreviewAccess');username='Student';document.getElementById('accountModal').classList.add('hidden');showNotice();};
+document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{selectedYear=b.dataset.year;localStorage.setItem('alTechSelectedYear',selectedYear);document.getElementById('sideYear').textContent=selectedYear+' A/L';document.getElementById('yearModal').classList.add('hidden');render()});
+function showAuth(){const transition=document.getElementById('authTransition');const auth=document.getElementById('auth');auth.classList.add('hidden');transition.classList.remove('hidden');setTimeout(()=>{transition.classList.add('hidden');auth.classList.remove('hidden')},950)}document.getElementById('temporarySkip').onclick=()=>{
+ // Temporary development access is limited to this browser tab/session; it is not an account or guest login.
+ sessionStorage.setItem('alTechPreviewAccess','1');
+ username='Preview';document.getElementById('userLabel').textContent=username;document.getElementById('avatar').textContent='P';
+ document.getElementById('auth').classList.add('hidden');document.getElementById('yearModal').classList.remove('hidden');register=false;render();
+};document.getElementById('authSubmit').onclick=()=>{
+ const fields=[...document.querySelectorAll('#authFields input')];
+ if(register){
+   const name=(fields[0]?.value||'').trim(),email=(fields[1]?.value||'').trim(),password=(fields[3]?.value||''),confirm=(fields[4]?.value||'');
+   if(!name||!email||!password||!confirm){alert('කරුණාකර නම, Email සහ Password තොරතුරු සියල්ල ඇතුළත් කරන්න.');return;}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('කරුණාකර නිවැරදි Email ලිපිනයක් ඇතුළත් කරන්න.');fields[1]?.focus();return;}
+   if(password.length<8||!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)){alert('Password එකට අවම වශයෙන් අක්ෂර 8ක්, ඉංග්‍රීසි අකුරක් සහ ඉලක්කමක් අවශ්‍යයි.');fields[3]?.focus();return;}
+   if(password!==confirm){alert('Password දෙක ගැළපෙන්නේ නැහැ.');fields[4]?.focus();return;}
+   alert('Account registration backend එක තවම සම්බන්ධ කර නැහැ. ඔබගේ password එක කිසිම තැනක සුරකින්නේ නැහැ. දැනට Site එක පරීක්ෂා කිරීමට SKIP FOR NOW භාවිත කරන්න.');
+ }else{
+   const identity=(fields[0]?.value||'').trim(),password=(fields[1]?.value||'');
+   if(!identity||!password){alert('Username / Email සහ Password ඇතුළත් කරන්න.');return;}
+   alert('Sign in backend එක තවම සම්බන්ධ කර නැහැ. ඇතුළත් කළ credentials පරීක්ෂා කරන්නේවත් සුරකින්නේවත් නැහැ. දැනට Site එක පරීක්ෂා කිරීමට SKIP FOR NOW භාවිත කරන්න.');
+ }
+};
+document.getElementById('authFields').addEventListener('keydown',e=>{if(e.key==='Enter'&&!register){e.preventDefault();document.getElementById('authSubmit').click();}});
+
+let register=false;document.getElementById('switchAuth').onclick=e=>{e.preventDefault();register=!register;document.getElementById('authTitle').textContent=register?'Create account':'Sign in';document.getElementById('authDesc').textContent=register?'Demo registration form. Do not enter real personal details.':'Continue your A/L Technology learning journey.';document.getElementById('authFields').innerHTML=register?'<label class="small">Name</label><input class="field" name="name" autocomplete="name" placeholder="Student name"><label class="small">Email</label><input class="field" name="email" type="email" autocomplete="email" placeholder="Email"><label class="small">Phone (optional)</label><input class="field" name="phone" type="tel" autocomplete="tel" placeholder="Phone number"><label class="small">Password</label><input class="field" name="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters, including a number"><label class="small">Confirm Password</label><input class="field" name="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password">':'<label class="small">Username / Email</label><input class="field" placeholder="Enter username or email"><label class="small">Password</label><input class="field" type="password" placeholder="Enter password"><div class="forgot-row"><a href="#" id="forgot">Forgot password?</a></div>';document.getElementById('authSubmit').textContent=register?'Create account':'Sign in';document.getElementById('switchAuth').textContent=register?'Already have an account? Sign in':'Create account'};
+const authActions=document.querySelector('#auth .modal-actions');
+const switchAuthLink=document.getElementById('switchAuth');
+function recoveryView(step){
+  const fields=document.getElementById('authFields');
+  authActions.style.display='none'; switchAuthLink.style.display='none';
+  const title=document.getElementById('authTitle'),desc=document.getElementById('authDesc');
+  if(step==='phone'){
+    title.textContent='Reset Password'; desc.textContent='ඔබගේ ගිණුමට සම්බන්ධ දුරකථන අංකය ඇතුළත් කරන්න.';
+    fields.innerHTML=`<div class="recovery-step"><label class="small" for="recoveryPhone">Phone number</label><div class="phone-row"><input class="field" id="recoveryPhone" type="tel" inputmode="tel" placeholder="07X XXX XXXX" maxlength="15"><button class="send-otp" id="sendOtp" aria-label="Send OTP" title="Send OTP">➤</button></div><p class="recovery-hint">OTP code එකක් SMS මඟින් එවීම සඳහා Send OTP ඔබන්න.</p><div class="recovery-actions"><button class="btn secondary" id="recoveryBack">← Back to Sign in</button></div></div>`;
+  } else if(step==='otp'){
+    title.textContent='Verify OTP'; desc.textContent='ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6ක OTP අංකය ඇතුළත් කරන්න.';
+    fields.innerHTML=`<div class="recovery-step"><label class="small">6-Digit Verification Code</label><div class="otp-grid">${Array.from({length:6},(_,i)=>`<input class="otp-digit" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}">`).join('')}</div><p class="recovery-hint" id="otpHint">Demo preview: පරීක්ෂා කිරීම සඳහා 123456 ඇතුළත් කරන්න. සැබෑ SMS එකක් යවන්නේ නැත.</p><div class="recovery-actions"><button class="btn secondary" id="otpBack">← Back</button><button class="btn" id="verifyOtp">Verify OTP</button></div></div>`;
+    const boxes=[...fields.querySelectorAll('.otp-digit')]; boxes.forEach((box,i)=>{box.addEventListener('input',()=>{box.value=box.value.replace(/\D/g,'').slice(0,1);if(box.value&&boxes[i+1])boxes[i+1].focus();});box.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!box.value&&boxes[i-1])boxes[i-1].focus();});box.addEventListener('paste',e=>{const data=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);if(data){e.preventDefault();boxes.forEach((b,j)=>b.value=data[j]||'');boxes[Math.min(data.length,5)].focus();}});});boxes[0].focus();
+  } else if(step==='newpass'){
+    title.textContent='Create New Password'; desc.textContent='ඔබගේ ගිණුම සඳහා අලුත් මුරපදයක් සකසන්න.';
+    fields.innerHTML=`<div class="recovery-step"><label class="small" for="newPass">New password</label><input class="field" id="newPass" type="password" autocomplete="new-password" placeholder="Enter new password"><label class="small" for="confirmPass" style="display:block;margin-top:12px">Confirm new password</label><input class="field" id="confirmPass" type="password" autocomplete="new-password" placeholder="Re-enter new password"><p class="recovery-hint">අවම වශයෙන් අක්ෂර 8ක් භාවිතා කරන්න.</p><div class="recovery-actions"><button class="btn secondary" id="passBack">← Back</button><button class="btn" id="saveNewPass">Save Password</button></div></div>`;
+  }
+}
+document.getElementById('authFields').addEventListener('click',e=>{
+ if(e.target&&e.target.id==='forgot'){e.preventDefault();alert('Password recovery සේවාව තවම backend එකට සම්බන්ධ කර නැහැ. Demo OTP එකක් භාවිතයෙන් password reset කළ නොහැක.');}
+ if(e.target&&e.target.id==='recoveryBack'){recoveryReset();}
+ if(e.target&&e.target.id==='sendOtp'){
+   const phone=document.getElementById('recoveryPhone').value.trim();
+   if(!/^\+?[0-9\s-]{9,15}$/.test(phone)){alert('කරුණාකර නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.');return;}
+   recoveryView('otp');
+ }
+ if(e.target&&e.target.id==='otpBack')recoveryView('phone');
+ if(e.target&&e.target.id==='verifyOtp'){
+   const code=[...document.querySelectorAll('.otp-digit')].map(x=>x.value).join('');
+   if(code!=='123456'){alert('OTP අංකය වැරදියි. Demo OTP: 123456');return;} recoveryView('newpass');
+ }
+ if(e.target&&e.target.id==='passBack')recoveryView('otp');
+ if(e.target&&e.target.id==='saveNewPass'){
+   const a=document.getElementById('newPass').value,b=document.getElementById('confirmPass').value;
+   if(a.length<8){alert('මුරපදය අවම වශයෙන් අක්ෂර 8ක් විය යුතුයි.');return;}
+   if(a!==b){alert('මුරපද දෙක ගැළපෙන්නේ නැහැ.');return;}
+   alert('Demo preview: නව මුරපදය සාර්ථකව සකස් කළ බව පෙන්වයි. සැබෑ මුරපදය server එකක සුරැකෙන්නේ නැත.');recoveryReset();
+ }
+});
+function recoveryReset(){document.getElementById('authTitle').textContent='Sign in';document.getElementById('authDesc').textContent='Continue your A/L Technology learning journey.';document.getElementById('authFields').innerHTML='<label class="small">Username / Email</label><input class="field" placeholder="Enter username or email"><label class="small">Password</label><input class="field" type="password" placeholder="Enter password"><div class="forgot-row"><a href="#" id="forgot">Forgot password?</a></div>';authActions.style.display='';switchAuthLink.style.display='';}
+// Keep the site name static: no letter-by-letter animation.
+const splashTitle=document.getElementById('splashTitle');
+splashTitle.textContent='A/L TECH';
+function showNotice(){const screen=document.getElementById('sponsorNotice');screen.classList.add('active');typeNoticeLines();}
+function typeNoticeLines(){const groups=[...document.querySelectorAll('#noticeTyping .typed-line'),...document.querySelectorAll('#noticeTypingEnd .typed-line')];const button=document.getElementById('noticeContinue');groups.forEach(p=>{p.dataset.full=p.textContent;p.textContent='';});let gi=0,ci=0;const speed=24;function tick(){if(gi>=groups.length){button.classList.add('ready');return;}const el=groups[gi],chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('si',{granularity:'grapheme'}).segment(el.dataset.full)].map(x=>x.segment):Array.from(el.dataset.full);el.classList.add('notice-cursor');if(ci<chars.length){el.textContent+=chars[ci++];setTimeout(tick,speed);}else{el.classList.remove('notice-cursor');gi++;ci=0;setTimeout(tick,220);}}tick();}
+document.getElementById('noticeContinue').onclick=()=>{document.getElementById('sponsorNotice').classList.remove('active');if(localStorage.getItem('alTechSessionActive')==='1'){restoreSavedPage();}else{showAuth();}};
+function restoreSavedPage(){
+  username=localStorage.getItem('alTechUser')||'Student';
+  document.getElementById('userLabel').textContent=username;
+  document.getElementById('avatar').textContent=(username[0]||'S').toUpperCase();
+  currentPage=localStorage.getItem('alTechLastPage')||'dashboard';
+  render();
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));
+  const crumb=document.getElementById('crumb');if(crumb)crumb.textContent=currentPage.replace(/^\w/,c=>c.toUpperCase());
+}
+// Entry sequence: a genuine browser refresh during an active login must never
+// replay the A/L TECH splash/notice/auth flow. Restore the saved page immediately,
+// then show the existing Cricket Ball loader above it for exactly 10 seconds.
+render();
+const splashScreen=document.getElementById('splash');
+const returnLoader=document.getElementById('returnLoader');
+const navigationEntry=performance.getEntriesByType('navigation')[0];
+const browserDidRefresh=!!navigationEntry && navigationEntry.type==='reload';
+// Invalidate legacy guest-mode sessions so guest access cannot bypass sign-in.
+if(localStorage.getItem('alTechUser')==='Guest Student'){localStorage.removeItem('alTechSessionActive');localStorage.removeItem('alTechUser');localStorage.removeItem('alTechLastPage');sessionStorage.removeItem('alTechTabSession');}
+// No backend authentication exists yet: invalidate legacy client-only demo login flags.
+if(sessionStorage.getItem('alTechPreviewAccess')!=='1'){localStorage.removeItem('alTechSessionActive');localStorage.removeItem('alTechUser');}
+const hasActiveLogin=sessionStorage.getItem('alTechPreviewAccess')==='1';
+const isRefreshReturn=browserDidRefresh && hasActiveLogin;
+if(isRefreshReturn){
+  splashScreen.classList.add('out');
+  restoreSavedPage();
+  returnLoader.classList.add('active');
+  window.setTimeout(()=>returnLoader.classList.remove('active'),10000);
+}else{
+  setTimeout(()=>{splashScreen.classList.add('out');setTimeout(()=>{
+    if(hasActiveLogin){restoreSavedPage();}
+    else{showNotice();}
+  },450)},10000);
+}
+
+</script>
+</body></html>

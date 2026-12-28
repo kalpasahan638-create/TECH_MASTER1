@@ -1,0 +1,7 @@
+1) ZIP එක extract කරන්න.
+2) GitHub repository root එකට index.html, config.js, .nojekyll, README_SI.md සහ backend folder upload කරන්න.
+3) Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4) Backend folder එක Node hosting සේවාවකට deploy කරන්න (npm install / npm start).
+5) Backend environment variables සකසන්න; secrets chat හෝ GitHub වෙත නොදමන්න.
+6) Supabase project එක සාදා backend/supabase/schema.sql පරීක්ෂා කර SQL Editor තුළ apply කරන්න.
+7) Supabase Auth frontend integration තවම අවශ්‍යයි. එය කරන තුරු login demo පමණක් වන අතර AI API route එක authentication token නොමැති නිසා access ප්‍රතික්ෂේප කරයි.
